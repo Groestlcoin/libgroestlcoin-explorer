@@ -40,7 +40,7 @@ console_result dsc_accounts::invoke(std::ostream& output,
     const auto public_version = get_public_version_option();
     const auto& words = get_words_argument();
 
-    auto network = btc_mainnet;
+    auto network = grs_mainnet;
     network.hd = { secret_version, public_version };
     network.coin = coin;
 

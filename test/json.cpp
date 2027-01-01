@@ -22,13 +22,13 @@ using namespace bc;
 using namespace bc::explorer;
 using namespace bc::system;
 
-#define JSON_URI "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L?amount=0.42&label=l&message=m&r=https://x"
+#define JSON_URI "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4?amount=0.42&label=l&message=m&r=https://x"
 
 BC_AUTO_TEST_SUITE(json_tests)
 
 BC_AUTO_TEST_CASE(json__to_json__empty_uri__scheme_only)
 {
-    const auto expected = "{\"uri\":{\"scheme\":\"bitcoin\"}}";
+    const auto expected = "{\"uri\":{\"scheme\":\"groestlcoin\"}}";
     BC_REQUIRE_EQUAL(system::json::serialize(to_json(wallet::bitcoin_uri{})), expected);
 }
 

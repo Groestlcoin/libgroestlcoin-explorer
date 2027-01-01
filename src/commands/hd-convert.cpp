@@ -37,7 +37,7 @@ console_result hd_convert::invoke(std::ostream& output, std::ostream& error)
     const auto public_version = get_public_version_option();
     const hd_key& key = get_hd_key_argument();
 
-    auto network = btc_mainnet;
+    auto network = grs_mainnet;
     network.hd = { secret_version, public_version };
 
     std::string converted{};

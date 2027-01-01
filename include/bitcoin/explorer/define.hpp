@@ -38,7 +38,7 @@
 #endif
 
 /// The name of this program.
-#define BX_PROGRAM_NAME "bx"
+#define BX_PROGRAM_NAME "gx"
 
 /// Delimiter for use in word splitting serialized input and output points.
 #define BX_TX_POINT_DELIMITER ":"
@@ -47,7 +47,7 @@
 #define BX_SENTENCE_DELIMITER " "
 
 /// Environment variable prefix for integrated environment variables.
-#define BX_ENVIRONMENT_VARIABLE_PREFIX "BX_"
+#define BX_ENVIRONMENT_VARIABLE_PREFIX "GX_"
 
 /// Conventional command line argument sentinel for indicating that a file
 /// should be read from STDIN or written to STDOUT.

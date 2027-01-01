@@ -29,7 +29,7 @@ BC_AUTO_TEST_CASE(address_to_script__invoke__pay_key_hash__okay_output)
     BX_DECLARE_COMMAND(address_to_script);
     command.set_prefix_p2kh_setting(0);
     command.set_prefix_p2sh_setting(5);
-    command.set_payment_address_argument({ "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" });
+    command.set_payment_address_argument({ "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("dup hash160 [62e907b15cbf27d5425399ebf6f0fb50ebb88f18] equalverify checksig\n");
 }
@@ -39,7 +39,7 @@ BC_AUTO_TEST_CASE(address_to_script__invoke__pay_script_hash__okay_output)
     BX_DECLARE_COMMAND(address_to_script);
     command.set_prefix_p2kh_setting(0);
     command.set_prefix_p2sh_setting(5);
-    command.set_payment_address_argument({ "36rNbEV2yvhWxZzb61sYJ6pPcdqsQY4KrA" });
+    command.set_payment_address_argument({ "36rNbEV2yvhWxZzb61sYJ6pPcdqsMyRqND" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("hash160 [389d9fe3bb47aaae137c2fc2824d2a7ff846692e] equal\n");
 }
@@ -49,7 +49,7 @@ BC_AUTO_TEST_CASE(address_to_script__invoke__testnet_pay_key_hash__okay_output)
     BX_DECLARE_COMMAND(address_to_script);
     command.set_prefix_p2kh_setting(111);
     command.set_prefix_p2sh_setting(196);
-    command.set_payment_address_argument({ "n3GNqMveyvaPvUbH469vDRadqpJMPc84JA" });
+    command.set_payment_address_argument({ "n3GNqMveyvaPvUbH469vDRadqpJMR5QRHN" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT("dup hash160 [ee9103399bfb42a091a7b537bed4a8552e9611ca] equalverify checksig\n");
 }
@@ -59,7 +59,7 @@ BC_AUTO_TEST_CASE(address_to_script__invoke__unconfigured_version__failure_error
     BX_DECLARE_COMMAND(address_to_script);
     command.set_prefix_p2kh_setting(0);
     command.set_prefix_p2sh_setting(5);
-    command.set_payment_address_argument({ "n3GNqMveyvaPvUbH469vDRadqpJMPc84JA" });
+    command.set_payment_address_argument({ "n3GNqMveyvaPvUbH469vDRadqpJMR5QRHN" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_ADDRESS_TO_SCRIPT_INVALID_VERSION "\n");
 }

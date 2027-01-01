@@ -30,7 +30,7 @@ BC_AUTO_TEST_CASE(checked_encode__invoke__version_0__okay_output)
     command.set_version_option(0);
     command.set_payload_argument({ "b472a266d0bd89c13706a4132ccfb16f7c3b9fcb" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("00b472a266d0bd89c13706a4132ccfb16f7c3b9fcb527686a3\n");
+    BX_REQUIRE_OUTPUT("00b472a266d0bd89c13706a4132ccfb16f7c3b9fcb0ad2814b\n");
 }
 
 BC_AUTO_TEST_CASE(checked_encode__invoke__version_111__okay_output)
@@ -39,7 +39,7 @@ BC_AUTO_TEST_CASE(checked_encode__invoke__version_111__okay_output)
     command.set_version_option(111);
     command.set_payload_argument({ "b472a266d0bd89c13706a4132ccfb16f7c3b9fcb" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6fb472a266d0bd89c13706a4132ccfb16f7c3b9fcb6192f257\n");
+    BX_REQUIRE_OUTPUT("6fb472a266d0bd89c13706a4132ccfb16f7c3b9fcb02b68687\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

@@ -35,8 +35,8 @@ struct test_vector
 
 const std::vector<test_vector> test_vectors
 {
-    { "tb1qr47dd36u96r0fjle36hdygdnp0v6pwfgqe6jxg", "62507d08bc7f2f3817983ebbb249f2a1de0b1c542c519ba89860a1d786309231\n" },
-    { "tb1qq82ajthl5mlm50h6x70esvxs7atp3vfnjwp8z5kjdepsjqqw3zcsj5rufw", "7b9dd017b6dec9d75a990bf4b620bb4f7275c6db0af2b92c2cfee97abd74d3ed\n" }
+    { "tgrs1qr47dd36u96r0fjle36hdygdnp0v6pwfgqu7fhs", "62507d08bc7f2f3817983ebbb249f2a1de0b1c542c519ba89860a1d786309231\n" },
+    { "tgrs1qq82ajthl5mlm50h6x70esvxs7atp3vfnjwp8z5kjdepsjqqw3zcspgwprs", "7b9dd017b6dec9d75a990bf4b620bb4f7275c6db0af2b92c2cfee97abd74d3ed\n" }
 };
 
 BC_AUTO_TEST_CASE(witness_to_key__invoke__test_list__valid_expected)

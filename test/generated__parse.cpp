@@ -37,7 +37,7 @@ BC_AUTO_TEST_CASE(generated__parse__address_decode__okay)
     {
         "address-decode",
         "--",
-        "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro",
     };
 
     parser metadata(command);
@@ -93,7 +93,7 @@ BC_AUTO_TEST_CASE(generated__parse__address_to_key__okay)
     {
         "address-to-key",
         "--",
-        "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro",
     };
 
     parser metadata(command);
@@ -111,7 +111,7 @@ BC_AUTO_TEST_CASE(generated__parse__address_to_script__okay)
     {
         "address-to-script",
         "--",
-        "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro",
     };
 
     parser metadata(command);
@@ -273,7 +273,7 @@ BC_AUTO_TEST_CASE(generated__parse__bech32_decode__okay)
     {
         "bech32-decode",
         "--",
-        "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+        "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5",
     };
 
     parser metadata(command);
@@ -802,7 +802,7 @@ BC_AUTO_TEST_CASE(generated__parse__ek_address__okay)
         "--uncompressed",
         "--version", "42",
         "--",
-        "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ",
+        "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMUBaGCsH",
         "baadf00d",
     };
 
@@ -823,7 +823,7 @@ BC_AUTO_TEST_CASE(generated__parse__ek_new__okay)
         "--uncompressed",
         "--version", "42",
         "--",
-        "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ",
+        "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMUBaGCsH",
         "baadf00d",
     };
 
@@ -844,7 +844,7 @@ BC_AUTO_TEST_CASE(generated__parse__ek_public__okay)
         "--uncompressed",
         "--version", "42",
         "--",
-        "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ",
+        "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMUBaGCsH",
         "baadf00d",
     };
 
@@ -864,7 +864,7 @@ BC_AUTO_TEST_CASE(generated__parse__ek_public_to_address__okay)
         "ek-public-to-address",
         "--",
         "string",
-        "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD",
+        "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwVQ51WE",
     };
 
     parser metadata(command);
@@ -883,7 +883,7 @@ BC_AUTO_TEST_CASE(generated__parse__ek_public_to_ec__okay)
         "ek-public-to-ec",
         "--",
         "string",
-        "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD",
+        "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwVQ51WE",
     };
 
     parser metadata(command);
@@ -902,7 +902,7 @@ BC_AUTO_TEST_CASE(generated__parse__ek_to_address__okay)
         "ek-to-address",
         "--",
         "string",
-        "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg",
+        "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2NhaqLjk",
     };
 
     parser metadata(command);
@@ -921,7 +921,7 @@ BC_AUTO_TEST_CASE(generated__parse__ek_to_ec__okay)
         "ek-to-ec",
         "--",
         "string",
-        "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg",
+        "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2NhaqLjk",
     };
 
     parser metadata(command);
@@ -2336,7 +2336,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_convert__okay)
         "--secret_version", "42",
         "--public_version", "42",
         "--",
-        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH",
     };
 
     parser metadata(command);
@@ -2358,7 +2358,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_derive__okay)
         "--secret_version", "42",
         "--public_version", "42",
         "--",
-        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH",
     };
 
     parser metadata(command);
@@ -2399,7 +2399,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_private__okay)
         "--secret_version", "42",
         "--public_version", "42",
         "--",
-        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH",
     };
 
     parser metadata(command);
@@ -2421,7 +2421,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_public__okay)
         "--secret_version", "42",
         "--public_version", "42",
         "--",
-        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH",
     };
 
     parser metadata(command);
@@ -2444,7 +2444,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_to_account__okay)
         "--secret_version", "42",
         "--public_version", "42",
         "--",
-        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH",
     };
 
     parser metadata(command);
@@ -2464,7 +2464,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_to_ec__okay)
         "--secret_version", "42",
         "--public_version", "42",
         "--",
-        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH",
     };
 
     parser metadata(command);
@@ -2484,7 +2484,7 @@ BC_AUTO_TEST_CASE(generated__parse__hd_to_public__okay)
         "--secret_version", "42",
         "--version", "42",
         "--",
-        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi",
+        "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH",
     };
 
     parser metadata(command);
@@ -2596,7 +2596,7 @@ BC_AUTO_TEST_CASE(generated__parse__match_address__okay)
         "--",
         "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
         "baadf00d",
-        "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro",
     };
 
     parser metadata(command);
@@ -2634,7 +2634,7 @@ BC_AUTO_TEST_CASE(generated__parse__message_sign__okay)
     {
         "message-sign",
         "--",
-        "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp",
+        "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMiqu8nSc",
         "baadf00d",
     };
 
@@ -2653,7 +2653,7 @@ BC_AUTO_TEST_CASE(generated__parse__message_validate__okay)
     {
         "message-validate",
         "--",
-        "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+        "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro",
         "HxQp3cXgOIhBEGXks27sfeSQHVgNUeYgl5i5wG/dOUYaSIRnnzXR6NcyH+AfNAHtkWcyOD9rX4pojqmuQyH79K4=",
         "baadf00d",
     };
@@ -2734,8 +2734,8 @@ BC_AUTO_TEST_CASE(generated__parse__noise_cert__okay)
         "--days", "42",
         "--auxiliary", "baadf00d",
         "--",
-        "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi",
-        "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi",
+        "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX",
+        "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX",
     };
 
     parser metadata(command);
@@ -2771,7 +2771,7 @@ BC_AUTO_TEST_CASE(generated__parse__noise_public__okay)
     {
         "noise-public",
         "--",
-        "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi",
+        "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX",
     };
 
     parser metadata(command);
@@ -3236,7 +3236,7 @@ BC_AUTO_TEST_CASE(generated__parse__sp_address_decode__okay)
     {
         "sp-address-decode",
         "--",
-        "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv",
+        "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9",
     };
 
     parser metadata(command);
@@ -3294,7 +3294,7 @@ BC_AUTO_TEST_CASE(generated__parse__sp_key_decode__okay)
         "sp-key-decode",
         "--silent_prefix", "string",
         "--",
-        "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm",
+        "grsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek7jvcaq",
     };
 
     parser metadata(command);
@@ -3666,7 +3666,7 @@ BC_AUTO_TEST_CASE(generated__parse__uri_decode__okay)
     {
         "uri-decode",
         "--",
-        "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L",
+        "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4",
     };
 
     parser metadata(command);
@@ -3688,7 +3688,7 @@ BC_AUTO_TEST_CASE(generated__parse__uri_encode__okay)
         "--message", "string",
         "--request", "string",
         "--",
-        "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L",
+        "1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4",
     };
 
     parser metadata(command);
@@ -3781,7 +3781,7 @@ BC_AUTO_TEST_CASE(generated__parse__wif_to_ec__okay)
     {
         "wif-to-ec",
         "--",
-        "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp",
+        "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMiqu8nSc",
     };
 
     parser metadata(command);
@@ -3799,7 +3799,7 @@ BC_AUTO_TEST_CASE(generated__parse__wif_to_public__okay)
     {
         "wif-to-public",
         "--",
-        "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp",
+        "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMiqu8nSc",
     };
 
     parser metadata(command);
@@ -3855,7 +3855,7 @@ BC_AUTO_TEST_CASE(generated__parse__witness_to_key__okay)
     {
         "witness-to-key",
         "--",
-        "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+        "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5",
     };
 
     parser metadata(command);
@@ -3873,7 +3873,7 @@ BC_AUTO_TEST_CASE(generated__parse__witness_to_script__okay)
     {
         "witness-to-script",
         "--",
-        "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+        "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5",
     };
 
     parser metadata(command);

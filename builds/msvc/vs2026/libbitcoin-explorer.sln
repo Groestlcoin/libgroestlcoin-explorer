@@ -7,7 +7,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libbitcoin-explorer", "libb
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libbitcoin-explorer-test", "libbitcoin-explorer-test\libbitcoin-explorer-test.vcxproj", "{1A0E5EDD-E803-4268-9DFB-044EB80BB0F1}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "bx", "bx\bx.vcxproj", "{098A91F3-291C-4A0D-AE5A-BC5F9F5693ED}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gx", "gx\gx.vcxproj", "{098A91F3-291C-4A0D-AE5A-BC5F9F5693ED}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

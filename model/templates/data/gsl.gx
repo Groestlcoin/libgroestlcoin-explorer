@@ -10,12 +10,12 @@
 ###############################################################################
 .endtemplate
 .template 1
-.echo "Generating data/bx..."
-.output "../data/bx"
+.echo "Generating data/gx..."
+.output "../data/gx"
 #
-#  Command-line completion for bx.
+#  Command-line completion for gx.
 #
-_bx()
+_gx()
 {
     local current="${COMP_WORDS[COMP_CWORD]}"
 
@@ -61,5 +61,5 @@ _bx()
         COMPREPLY=( `compgen -W "$common $options" -- "$current"` )
     fi
 }
-complete -o default -F _bx bx
+complete -o default -F _gx gx
 .endtemplate

@@ -23,14 +23,14 @@ using namespace bc::explorer;
 
 BC_AUTO_TEST_SUITE(define_tests)
 
-BC_AUTO_TEST_CASE(define__program_name__always__bx)
+BC_AUTO_TEST_CASE(define__program_name__always__gx)
 {
-    BC_REQUIRE_EQUAL(std::string{ BX_PROGRAM_NAME }, "bx");
+    BC_REQUIRE_EQUAL(std::string{ BX_PROGRAM_NAME }, "gx");
 }
 
 BC_AUTO_TEST_CASE(define__environment_prefix__always__expected)
 {
-    BC_REQUIRE_EQUAL(std::string{ BX_ENVIRONMENT_VARIABLE_PREFIX }, "BX_");
+    BC_REQUIRE_EQUAL(std::string{ BX_ENVIRONMENT_VARIABLE_PREFIX }, "GX_");
 }
 
 BC_AUTO_TEST_SUITE_END()

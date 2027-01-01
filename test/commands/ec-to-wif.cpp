@@ -31,7 +31,7 @@ BC_AUTO_TEST_CASE(ec_to_wif__invoke__mainnet_compressed_key__okay_output)
     command.set_uncompressed_option(false);
     command.set_ec_private_key_argument({ "8ed1d17dabce1fccbbe5e9bf008b318334e5bcc78eb9e7c1ea850b7eb0ddb9c8" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("L21LJEeJwK35wby1BeTjwWssrhrgQE2MZrpTm2zbMC677czAHHu3\n");
+    BX_REQUIRE_OUTPUT("L21LJEeJwK35wby1BeTjwWssrhrgQE2MZrpTm2zbMC677cxmeWQ7\n");
 }
 
 BC_AUTO_TEST_CASE(ec_to_wif__invoke__mainnet_uncompressed_key__okay_output)
@@ -41,7 +41,7 @@ BC_AUTO_TEST_CASE(ec_to_wif__invoke__mainnet_uncompressed_key__okay_output)
     command.set_uncompressed_option(true);
     command.set_ec_private_key_argument({ "8ed1d17dabce1fccbbe5e9bf008b318334e5bcc78eb9e7c1ea850b7eb0ddb9c8" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("5JuBiWpsjfXNxsWuc39KntBAiAiAP2bHtrMGaYGKCppq4MuVcQL\n");
+    BX_REQUIRE_OUTPUT("5JuBiWpsjfXNxsWuc39KntBAiAiAP2bHtrMGaYGKCppq4NduAaR\n");
 }
 
 // vectors: en.bitcoin.it/wiki/Wallet_import_format
@@ -53,7 +53,7 @@ BC_AUTO_TEST_CASE(ec_to_wif__invoke__wiki_uncompressed_key__okay_output)
     command.set_uncompressed_option(true);
     command.set_ec_private_key_argument({ "0C28FCA386C7A227600B2FE50B7CAE11EC86D3BF1FBE471BE89827E19D72AA1D" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ\n");
+    BX_REQUIRE_OUTPUT("5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbRuerSS\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

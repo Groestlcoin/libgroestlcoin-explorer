@@ -43,7 +43,7 @@ gsl from "templates/gsl.commands.hpp"
 gsl from "templates/gsl.generated.hpp"
 gsl from "templates/gsl.generated.cpp"
 
-gsl from "templates/data/gsl.bx"
+gsl from "templates/data/gsl.gx"
 
 gsl from "templates/test/gsl.generated__broadcast.cpp"
 gsl from "templates/test/gsl.generated__find.cpp"

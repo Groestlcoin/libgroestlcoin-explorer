@@ -26,27 +26,27 @@ BC_AUTO_TEST_SUITE(sp_scan_encode__invoke)
 BC_AUTO_TEST_CASE(sp_scan_encode__invoke__mainnet__okay_output)
 {
     BX_DECLARE_COMMAND(sp_scan_encode);
-    command.set_scan_prefix_option({ "spscan" });
+    command.set_scan_prefix_option({ "grsspscan" });
     command.set_scan_secret_argument({ "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c" });
     command.set_spend_key_argument({ "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm\n");
+    BX_REQUIRE_OUTPUT("grsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek7jvcaq\n");
 }
 
 BC_AUTO_TEST_CASE(sp_scan_encode__invoke__testnet__okay_output)
 {
     BX_DECLARE_COMMAND(sp_scan_encode);
-    command.set_scan_prefix_option({ "tspscan" });
+    command.set_scan_prefix_option({ "tgrsspscan" });
     command.set_scan_secret_argument({ "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c" });
     command.set_spend_key_argument({ "025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("tspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek52ph3p\n");
+    BX_REQUIRE_OUTPUT("tgrsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekh0mel5\n");
 }
 
 BC_AUTO_TEST_CASE(sp_scan_encode__invoke__uncompressed_spend_key__failure_error)
 {
     BX_DECLARE_COMMAND(sp_scan_encode);
-    command.set_scan_prefix_option({ "spscan" });
+    command.set_scan_prefix_option({ "grsspscan" });
     command.set_scan_secret_argument({ "0f694e068028a717f8af6b9411f9a133dd3565258714cc226594b34db90c1f2c" });
     command.set_spend_key_argument({ "045cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36de94eae05bf9b0487bcb518adebce6fb6d1c8798358f7ae6ccfdf91fe305d7e0" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));

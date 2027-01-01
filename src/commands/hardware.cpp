@@ -57,8 +57,8 @@ console_result hardware::invoke(std::ostream& output, std::ostream&)
             output << std::format("cuda ecc.... " BX_HARDWARE_ENABLED, cuda_ecc(), cuda_ecc_enabled()) << std::endl;
     }
 
-    const auto platform = build_name("bx", detected_tags());
-    const auto build = build_name("bx", compiled_tags());
+    const auto platform = build_name("gx", detected_tags());
+    const auto build = build_name("gx", compiled_tags());
     output << std::format(BX_HARDWARE_BUILD, build) << std::endl;
     if (build != platform)
         output << std::format(BX_HARDWARE_PLATFORM, platform) << std::endl;

@@ -1,4 +1,4 @@
-;; Copyright (c) 2014-2027 libbitcoin-server developers (see COPYING).
+;; Copyright (c) 2014-2027 libgroestlcoin-server developers (see COPYING).
 
 (list (channel
         (name 'guix)

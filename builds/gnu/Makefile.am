@@ -32,7 +32,7 @@ doc_DATA = \
 #------------------------------------------------------------------------------
 bashcompletiondir = ${datadir}/bash-completion/completions
 dist_bashcompletion_DATA = \
-    ${srcdir}/../../data/bx
+    ${srcdir}/../../data/gx
 
 # Libraries.
 #==============================================================================
@@ -727,28 +727,28 @@ endif WITH_TESTS
 
 # Installed Binaries.
 #==============================================================================
-# Target binary 'console/bx'
+# Target binary 'console/gx'
 #------------------------------------------------------------------------------
 if WITH_CONSOLE
 
-bin_PROGRAMS = console/bx
+bin_PROGRAMS = console/gx
 
-console_bx_CPPFLAGS = \
+console_gx_CPPFLAGS = \
     ${src_libbitcoin_explorer_la_CPPFLAGS}
 
-console_bx_LDFLAGS = \
+console_gx_LDFLAGS = \
     ${mingw_program_LDFLAGS} \
     ${mingw_wmain_LDFLAGS} \
     ${src_libbitcoin_explorer_la_LDFLAGS}
 
-console_bx_LDADD = \
+console_gx_LDADD = \
     ${src_libbitcoin_explorer_la_LIBS} \
     ${src_libbitcoin_explorer_la_LIBADD}
 
-console_bx_SOURCES = \
+console_gx_SOURCES = \
     ${srcdir}/../../console/main.cpp
 
-target_console = console/bx
+target_console = console/gx
 
 console: ${target_console}
 

@@ -144,7 +144,7 @@ value to_json(const wallet::bitcoin_uri& uri) NOEXCEPT
     if (!uri.r().empty())
         properties["r"] = uri.r();
 
-    properties["scheme"] = "bitcoin";
+    properties["scheme"] = "groestlcoin";
 
     return object{ { "uri", std::move(properties) } };
 }

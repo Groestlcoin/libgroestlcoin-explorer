@@ -31,7 +31,7 @@ BC_AUTO_TEST_CASE(script_to_address__invoke__mainnet__expected_output)
     const std::string script("dup hash160 [89abcdefabbaabbaabbaabbaabbaabbaabbaabba] equalverify checksig");
     command.set_script_argument({ script });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("3F6i6kwkevjR7AsAd4te2YB2zZyASEm1HM\n");
+    BX_REQUIRE_OUTPUT("3F6i6kwkevjR7AsAd4te2YB2zZyASEFDKv\n");
 }
 
 BC_AUTO_TEST_CASE(script_to_address__invoke__testnet__expected_output)
@@ -41,7 +41,7 @@ BC_AUTO_TEST_CASE(script_to_address__invoke__testnet__expected_output)
     const std::string script("dup hash160 [89abcdefabbaabbaabbaabbaabbaabbaabbaabba] equalverify checksig");
     command.set_script_argument({ script });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("2N6evAVsnGPEmJxViJCWWeVAJCvBLFehT7L\n");
+    BX_REQUIRE_OUTPUT("2N6evAVsnGPEmJxViJCWWeVAJCvBLGMGU2h\n");
 }
 
 // Vector: www.reddit.com/r/Bitcoin/comments/2h4ic8/why_dont_rbitcoin_community_donate_towards/
@@ -61,7 +61,7 @@ BC_AUTO_TEST_CASE(script_to_address__invoke__multisig_mainnet__expected_output)
         }
     });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("3CS58tZGJtjz4qBFyNgQRtneKaWUjeEZVM\n");
+    BX_REQUIRE_OUTPUT("3CS58tZGJtjz4qBFyNgQRtneKaWUjon37w\n");
 }
 
 BC_AUTO_TEST_CASE(script_to_address__invoke__multisig_testnet__expected_output)
@@ -80,7 +80,7 @@ BC_AUTO_TEST_CASE(script_to_address__invoke__multisig_testnet__expected_output)
         }
     });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("2N3zHCdVHvMFLGcooeWJH3qmuXvieWfEFKG\n");
+    BX_REQUIRE_OUTPUT("2N3zHCdVHvMFLGcooeWJH3qmuXvieSZjztR\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

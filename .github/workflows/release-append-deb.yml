@@ -1,5 +1,5 @@
 ###############################################################################
-#  Copyright (c) 2014-2027 libbitcoin-explorer developers (see COPYING).
+#  Copyright (c) 2014-2027 libgroestlcoin-explorer developers (see COPYING).
 #
 #         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
 #
@@ -80,7 +80,7 @@ jobs:
       - name: Download and stage release release assets
         shell: bash
         env:
-          BINARY_NAME: 'bx'
+          BINARY_NAME: 'gx'
           PATTERN: '*-linux-*'
           TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ github.token }}
@@ -163,6 +163,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - architecture: "amd64"
+            baseline: "gx-linux-x64"
+            pattern: "*x64*"
+
+          - architecture: "arm64"
+            baseline: "gx-linux-arm64"
+            pattern: "*arm64*"
     env:
       VERSION: ${{ needs.stage.outputs.version }}
 
@@ -188,14 +195,14 @@ jobs:
           set -euo pipefail
 
           PACKAGING="project/packaging/debian"
-          LIBRARY="package/usr/lib/libbitcoin-explorer"
+          LIBRARY="package/usr/lib/libgroestlcoin-explorer"
           mkdir -p package/DEBIAN "${LIBRARY}" packages
 
           FOUND=0
           for DIR in binaries/${{ matrix.pattern }}; do
             [ -d "${DIR}" ] || continue
             NAME=$(basename "${DIR}")
-            BIN="${DIR}/bx"
+            BIN="${DIR}/gx"
             if [ ! -f "${BIN}" ]; then
               # tolerate BINARY_NAME mismatches if any
               BIN=$(find "${DIR}" -maxdepth 1 -type f ! -name '*.asc' | head -n1 || true)
@@ -230,7 +237,7 @@ jobs:
           install -m 0755 "${PACKAGING}/postrm" package/DEBIAN/postrm
           chmod 0755 package/DEBIAN/postinst
 
-          DEB="packages/libbitcoin-server_${VERSION}_${{ matrix.architecture }}.deb"
+          DEB="packages/libgroestlcoin-explorer_${VERSION}_${{ matrix.architecture }}.deb"
           dpkg-deb --root-owner-group --build package "${DEB}"
           dpkg-deb --info "${DEB}"
           dpkg-deb --contents "${DEB}"

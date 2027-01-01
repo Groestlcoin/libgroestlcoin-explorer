@@ -32,7 +32,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__vector_0_uncompressed__okay)
     command.set_passphrase_argument("TestingOneTwoThree");
     command.set_uncompressed_option(true);
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg\n");
+    BX_REQUIRE_OUTPUT("6PRQ1E6FRBrHQJPsEN4v9s4GAjcbDJzQERz878t1Mw7zMbTaV4bdkU1DwF\n");
 }
 
 BC_AUTO_TEST_CASE(ec_to_ek__invoke__vector_1_uncompressed__okay)
@@ -42,7 +42,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__vector_1_uncompressed__okay)
     command.set_passphrase_argument("Satoshi");
     command.set_uncompressed_option(true);
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6PRNFFkZc2NZ6dJqFfhRoFNMR9Lnyj7dYGrzdgXXVMXcxoKTePPX1dWByq\n");
+    BX_REQUIRE_OUTPUT("6PRNJXavve8FuN2UC29EkGpV8AVbsn5GHH23jzPVKYFBVifnVcoJYp2Qzp\n");
 }
 
 BC_AUTO_TEST_CASE(ec_to_ek__invoke__vector_2__okay)
@@ -51,7 +51,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__vector_2__okay)
     command.set_ec_private_key_argument({ "cbf4b9f70470856bb4f40f80b87edb90865997ffee6df315ab166d713af433a5" });
     command.set_passphrase_argument("TestingOneTwoThree");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6PYNKZ1EAgYgmQfmNVamxyXVWHzK5s6DGhwP4J5o44cvXdoY7sRzhtpUeo\n");
+    BX_REQUIRE_OUTPUT("6PYTuNpZW4dub8te8LcQZ133f415UwddeqtJJzi8kSkARBgyBLUn8NJiJ6\n");
 }
 
 BC_AUTO_TEST_CASE(ec_to_ek__invoke__vector_3__okay)
@@ -60,7 +60,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__vector_3__okay)
     command.set_ec_private_key_argument({ "09c2686880095b1a4c249ee3ac4eea8a014f11e6f986d0b5025ac1f39afbd9ae" });
     command.set_passphrase_argument("Satoshi");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6PYLtMnXvfG3oJde97zRyLYFZCYizPU5T3LwgdYJz1fRhh16bU7u6PPmY7\n");
+    BX_REQUIRE_OUTPUT("6PYTyw4HZ3mFtn7eNyD83UTPD6hETKAyF3KsdYrFnA38FDxUJndyXQdVda\n");
 }
 
 // Wiki Examples
@@ -71,7 +71,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_1_mainnet__okay)
     command.set_ec_private_key_argument({ "261fc32e9f29c70e3d898aa7db028c81ede0658e8ff8ffab8160073c048ae83f" });
     command.set_passphrase_argument("my passphrase");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6PYXCdvtrs4NN1TjUYbGS5Sd2gjsVsDm7GttqERRWvRjWDsrhQfJeEHrg5\n");
+    BX_REQUIRE_OUTPUT("6PYX3aBebRH8CCzCHvGxyPP4BdHYakoV5vxNQ5H1zB1Nr8ZHFgDEJ9GatP\n");
 }
 
 BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_2_empty_passphrase__okay)
@@ -79,7 +79,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_2_empty_passphrase__okay)
     BX_DECLARE_COMMAND(ec_to_ek);
     command.set_ec_private_key_argument({ "261fc32e9f29c70e3d898aa7db028c81ede0658e8ff8ffab8160073c048ae83f" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6PYXCdvttCfzn7bo5NrhXsSE1hrYgw2oLbGQCvSLMZV4qr7FEJK7fJhN4R\n");
+    BX_REQUIRE_OUTPUT("6PYX3aBeaB9YiVuEhLDdWJ2HmfVbYZNjPavKcBqzf9ebxZC4YaghuMDf9a\n");
 }
 
 // Redundant with #1
@@ -88,7 +88,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_2_empty_passphrase__okay)
 //    BX_DECLARE_COMMAND(ec_to_ek);
 //    command.set_ec_private_key_argument({ "261fc32e9f29c70e3d898aa7db028c81ede0658e8ff8ffab8160073c048ae83f" });
 //    BX_REQUIRE_OKAY(command.invoke(output, error));
-//    BX_REQUIRE_OUTPUT("6PYXCdvtrs4NN1TjUYbGS5Sd2gjsVsDm7GttqERRWvRjWDsrhQfJeEHrg5\n");
+//    BX_REQUIRE_OUTPUT("6PYX3aBebRH8CCzCHvGxyPP4BdHYakoV5vxNQ5H1zB1Nr8ZHFgDEJ9GatP\n");
 //}
 
 // Redundant with #1
@@ -97,7 +97,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_2_empty_passphrase__okay)
 //    BX_DECLARE_COMMAND(ec_to_ek);
 //    command.set_ec_private_key_argument({ "261fc32e9f29c70e3d898aa7db028c81ede0658e8ff8ffab8160073c048ae83f" });
 //    BX_REQUIRE_OKAY(command.invoke(output, error));
-//    BX_REQUIRE_OUTPUT("6PYXCdvtrs4NN1TjUYbGS5Sd2gjsVsDm7GttqERRWvRjWDsrhQfJeEHrg5\n");
+//    BX_REQUIRE_OUTPUT("6PYX3aBebRH8CCzCHvGxyPP4BdHYakoV5vxNQ5H1zB1Nr8ZHFgDEJ9GatP\n");
 //}
 
 BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_5_uncompressed__okay)
@@ -107,7 +107,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_5_uncompressed__okay)
     command.set_passphrase_argument("my passphrase");
     command.set_uncompressed_option(true);
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("6PRPDbKfv3A45QPPfEtvcxM4oA6ShVL7t72VP74P1W3JEUHPrZXNy39FKe\n");
+    BX_REQUIRE_OUTPUT("6PRTopLD8Uysa93xBpnjhxQa9LBYc9xiRtYDH1X4Lm1SvPmRhbyXuy1oSm\n");
 }
 
 BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_6_testnet__okay)
@@ -117,7 +117,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_6_testnet__okay)
     command.set_passphrase_argument("my passphrase");
     command.set_version_option(111);
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("8EzHSxX3sfZp6NjYUdt7fZAPCKByrFDS12PHfdexFLSaSAfM7wM7tw3Hof\n");
+    BX_REQUIRE_OUTPUT("8EzP2sJySFUCV8bU3SLbyC45HSt316BL7SihWCaSnjxhJeDrsnZyB3hBkp\n");
 }
 
 BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_7_testnet_uncompressed__okay)
@@ -128,7 +128,7 @@ BC_AUTO_TEST_CASE(ec_to_ek__invoke__example_7_testnet_uncompressed__okay)
     command.set_uncompressed_option(true);
     command.set_version_option(111);
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("8EsMUV3Z5A9m8eA28nSYECHAmKmy4YsyCYpGNvzHocFJBFhVYZARNfrfnt\n");
+    BX_REQUIRE_OUTPUT("8EsFarn4iuz5or6Hb3xy8bnxvE29fX3sgLAym3UW8jvRvfMYX3HsPoisV2\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

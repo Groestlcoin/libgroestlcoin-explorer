@@ -36,7 +36,7 @@ BC_AUTO_TEST_CASE(token_new__invoke__max_lot_4_byte_salt__okay)
     command.set_lot_option(1048575);
     command.set_salt_argument({ "baadf00d" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("passphrasecpXbDqG47STo6Rxes8CN6m1f8rV8SixGq3MQ3XWmWeBShSN4dXoKETuoM9oKPP\n");
+    BX_REQUIRE_OUTPUT("passphrasecpXbDqG47STo6Rxes8CN6m1f8rV8SixGq3MQ3XWmWeBShSN4dXoKETuoKPV6vX\n");
 }
 
 BC_AUTO_TEST_CASE(token_new__invoke__max_sequence_4_byte_salt__okay)
@@ -45,7 +45,7 @@ BC_AUTO_TEST_CASE(token_new__invoke__max_sequence_4_byte_salt__okay)
     command.set_sequence_option(4095);
     command.set_salt_argument({ "baadf00d" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("passphrasecpXbDpHuoJgtMxs8Fa1yVbQqaCT7ueehd3envoSCNKWKDYS3xhCwxD6fQ4psBp\n");
+    BX_REQUIRE_OUTPUT("passphrasecpXbDpHuoJgtMxs8Fa1yVbQqaCT7ueehd3envoSCNKWKDYS3xhCwxD6fMRFgBe\n");
 }
 
 // Wiki Examples
@@ -56,7 +56,7 @@ BC_AUTO_TEST_CASE(token_new__invoke__example_1_lot_sequence_defaults__okay)
     command.set_salt_argument({ "baadf00d" });
     command.set_passphrase_argument("my passphrase");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ\n");
+    BX_REQUIRE_OUTPUT("passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMUBaGCsH\n");
 }
 
 BC_AUTO_TEST_CASE(token_new__invoke__example_2_lot_sequence__okay)
@@ -67,7 +67,7 @@ BC_AUTO_TEST_CASE(token_new__invoke__example_2_lot_sequence__okay)
     command.set_salt_argument({ "baadf00d" });
     command.set_passphrase_argument("my passphrase");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("passphrasecpXbDpHupPUjQAZSn3kLNyE2ubf6yEjgXFWcHzvjr3gn6Mk9yxNBhGxM7x75Sv\n");
+    BX_REQUIRE_OUTPUT("passphrasecpXbDpHupPUjQAZSn3kLNyE2ubf6yEjgXFWcHzvjr3gn6Mk9yxNBhGxM41RLDQ\n");
 }
 
 BC_AUTO_TEST_CASE(token_new__invoke__example_3_invalid_salt__failure_error)
@@ -106,7 +106,7 @@ BC_AUTO_TEST_CASE(token_new__invoke__example_6_piped_input_lot_sequence__okay)
     command.set_salt_argument({ "f6af40a01b79c95f" });
     command.set_passphrase_argument("my passphrase");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("passphraseeJe8Psbqrj3z8KmyVD1rrtmuvBVoGn8iVSve5HQS4ZG6m8mKws2P4ijJ3Mc1nC\n");
+    BX_REQUIRE_OUTPUT("passphraseeJe8Psbqrj3z8KmyVD1rrtmuvBVoGn8iVSve5HQS4ZG6m8mKws2P4ijJ6XSmuq\n");
 }
 
 BC_AUTO_TEST_CASE(token_new__invoke__example_7_unused_salt_bits__okay)
@@ -117,7 +117,7 @@ BC_AUTO_TEST_CASE(token_new__invoke__example_7_unused_salt_bits__okay)
     command.set_salt_argument({ "f6af40a01b79c95fef5e397eca05e27d7a3d1c35b01108db" });
     command.set_passphrase_argument("my passphrase");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("passphraseeJe8Psbqrj3z8KmyVD1rrtmuvBVoGn8iVSve5HQS4ZG6m8mKws2P4ijJ3Mc1nC\n");
+    BX_REQUIRE_OUTPUT("passphraseeJe8Psbqrj3z8KmyVD1rrtmuvBVoGn8iVSve5HQS4ZG6m8mKws2P4ijJ6XSmuq\n");
 }
 
 BC_AUTO_TEST_CASE(token_new__invoke__example_8_piped_commands__okay)
@@ -126,7 +126,7 @@ BC_AUTO_TEST_CASE(token_new__invoke__example_8_piped_commands__okay)
     command.set_salt_argument({ "f6af40a01b79c95fef5e397eca05e27d7a3d1c35b01108db" });
     command.set_passphrase_argument("my passphrase");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("passphraseryQXuRZZQ3Jw5rAT7m6MzxkGSSRmysq3Ayj9vuEHEnbVPJSmRQ2xYFKDKjGYrq\n");
+    BX_REQUIRE_OUTPUT("passphraseryQXuRZZQ3Jw5rAT7m6MzxkGSSRmysq3Ayj9vuEHEnbVPJSmRQ2xYFKDKerQ3d\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

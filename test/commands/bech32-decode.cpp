@@ -27,25 +27,25 @@ BC_AUTO_TEST_SUITE(bech32_decode__invoke)
 BC_AUTO_TEST_CASE(bech32_decode__invoke__version_0_key_hash__okay_output)
 {
     BX_DECLARE_COMMAND(bech32_decode);
-    command.set_address_argument({ "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" });
+    command.set_address_argument({ "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("{\"bech32\":{\"prefix\":\"bc\",\"program\":\"751e76e8199196d454941c45d1b3a323f1433bd6\",\"version\":0}}\n");
+    BX_REQUIRE_OUTPUT("{\"bech32\":{\"prefix\":\"grs\",\"program\":\"751e76e8199196d454941c45d1b3a323f1433bd6\",\"version\":0}}\n");
 }
 
 BC_AUTO_TEST_CASE(bech32_decode__invoke__version_1_taproot__okay_output)
 {
     BX_DECLARE_COMMAND(bech32_decode);
-    command.set_address_argument({ "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0" });
+    command.set_address_argument({ "grs1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqddt7at" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("{\"bech32\":{\"prefix\":\"bc\",\"program\":\"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"version\":1}}\n");
+    BX_REQUIRE_OUTPUT("{\"bech32\":{\"prefix\":\"grs\",\"program\":\"79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"version\":1}}\n");
 }
 
 BC_AUTO_TEST_CASE(bech32_decode__invoke__version_16__okay_output)
 {
     BX_DECLARE_COMMAND(bech32_decode);
-    command.set_address_argument({ "bc1sw50qgdz25j" });
+    command.set_address_argument({ "grs1sw50qua74jp" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("{\"bech32\":{\"prefix\":\"bc\",\"program\":\"751e\",\"version\":16}}\n");
+    BX_REQUIRE_OUTPUT("{\"bech32\":{\"prefix\":\"grs\",\"program\":\"751e\",\"version\":16}}\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

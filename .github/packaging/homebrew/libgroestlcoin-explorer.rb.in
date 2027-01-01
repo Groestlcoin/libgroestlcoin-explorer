@@ -1,0 +1,25 @@
+class LibgroestlcoinExplorer < Formula
+  desc "Groestlcoin Command Line Tool"
+  homepage "https://github.com/Groestlcoin/libgroestlcoin-explorer"
+  version "@VERSION@"
+  license "AGPL-3.0-or-later"
+
+  on_macos do
+    on_arm do
+      url "@RELEASE_URL@/gx-macos-arm64"
+      sha256 "@SHA256_ARM64@"
+    end
+    on_intel do
+      url "@RELEASE_URL@/gx-macos-x64"
+      sha256 "@SHA256_X64@"
+    end
+  end
+
+  def install
+    bin.install Dir["gx-macos-*"].first => "gx"
+  end
+
+  test do
+    system bin/"gx", "version"
+  end
+end

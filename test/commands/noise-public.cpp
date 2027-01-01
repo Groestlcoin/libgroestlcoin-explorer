@@ -27,23 +27,23 @@ BC_AUTO_TEST_SUITE(noise_public__invoke)
 BC_AUTO_TEST_CASE(noise_public__invoke__sri_secret__okay_output)
 {
     BX_DECLARE_COMMAND(noise_public);
-    command.set_private_key_argument({ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi" });
+    command.set_private_key_argument({ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("9bDuixKmZqAJnrmP746n8zU1wyAQRrus7th9dxnkPg6RzQvCnan\n");
+    BX_REQUIRE_OUTPUT("9bDuixKmZqAJnrmP746n8zU1wyAQRrus7th9dxnkPg6RzNfTEs6\n");
 }
 
 BC_AUTO_TEST_CASE(noise_public__invoke__authority_secret__okay_output)
 {
     BX_DECLARE_COMMAND(noise_public);
-    command.set_private_key_argument({ "25QEpmYFaFWYQjKgNAWXYx1kbRTedtf5vHjDME7odqyYC8H6ND" });
+    command.set_private_key_argument({ "25QEpmYFaFWYQjKgNAWXYx1kbRTedtf5vHjDME7odqyY9sExyn" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("9br3pDEyhsQoXmojoXVRsNGBa8xNw1F35npYzXM5yWDfZaxjaEo\n");
+    BX_REQUIRE_OUTPUT("9br3pDEyhsQoXmojoXVRsNGBa8xNw1F35npYzXM5yWDfZc63yKo\n");
 }
 
 BC_AUTO_TEST_CASE(noise_public__invoke__short_secret__failure_error)
 {
     BX_DECLARE_COMMAND(noise_public);
-    command.set_private_key_argument({ "F8z47vJMDoZwmUo5LpvbRhVufAfS8AzJWcr1xXzh4r6bhyNZ" });
+    command.set_private_key_argument({ "F8z47vJMDoZwmUo5LpvbRhVufAfS8AzJWcr1xXzh4r68xpLJ" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_NOISE_PUBLIC_INVALID_KEY "\n");
 }
@@ -51,7 +51,7 @@ BC_AUTO_TEST_CASE(noise_public__invoke__short_secret__failure_error)
 BC_AUTO_TEST_CASE(noise_public__invoke__zero_secret__failure_error)
 {
     BX_DECLARE_COMMAND(noise_public);
-    command.set_private_key_argument({ "11111111111111111111111111111111273Yts" });
+    command.set_private_key_argument({ "111111111111111111111111111111116AuC9m" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_NOISE_PUBLIC_INVALID_KEY "\n");
 }

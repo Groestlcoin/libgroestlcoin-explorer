@@ -38,10 +38,10 @@ struct test_vector
 
 const std::vector<test_vector> test_vectors =
 {
-    { PUBLIC_KEY1, "bc", "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4\n" },
-    { PUBLIC_KEY1, "tb", "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx\n" },
-    { PUBLIC_KEY2, "bc", "bc1qr47dd36u96r0fjle36hdygdnp0v6pwfg2lppam\n" },
-    { PUBLIC_KEY2, "tb", "tb1qr47dd36u96r0fjle36hdygdnp0v6pwfgqe6jxg\n" }
+    { PUBLIC_KEY1, "grs", "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5\n" },
+    { PUBLIC_KEY1, "tgrs", "tgrs1qw508d6qejxtdg4y5r3zarvary0c5xw7kxykep7\n" },
+    { PUBLIC_KEY2, "grs", "grs1qr47dd36u96r0fjle36hdygdnp0v6pwfghwaqy6\n" },
+    { PUBLIC_KEY2, "tgrs", "tgrs1qr47dd36u96r0fjle36hdygdnp0v6pwfgqu7fhs\n" }
 };
 
 BC_AUTO_TEST_CASE(ec_to_witness__invoke__test_list__valid_expected)

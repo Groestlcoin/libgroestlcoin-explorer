@@ -33,9 +33,9 @@ BC_AUTO_TEST_SUITE(get__invoke)
 #define GET_INPUT "{\"point\":" GET_POINT ",\"script\":\"" GET_INPUT_SCRIPT "\",\"witness\":\"" GET_WITNESS "\",\"sequence\":4294967295}"
 #define GET_OUTPUT_SCRIPT "hash160 [4a1154d50b03292b3024370901711946cb7cccc3] equal"
 #define GET_OUTPUT "{\"value\":100000000,\"script\":\"" GET_OUTPUT_SCRIPT "\"}"
-#define GET_WRAPPER "{\"wrapper\":{\"checksum\":2743498322,\"payload\":\"b472a266d0bd89c13706a4132ccfb16f7c3b9fcb\",\"version\":0}}"
-#define GET_BECH32 "{\"bech32\":{\"prefix\":\"tb\",\"program\":\"751e\",\"version\":16}}"
-#define GET_URI "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\",\"amount\":42,\"label\":\"l\",\"message\":\"m\",\"scheme\":\"bitcoin\"}}"
+#define GET_WRAPPER "{\"wrapper\":{\"checksum\":1266799114,\"payload\":\"b472a266d0bd89c13706a4132ccfb16f7c3b9fcb\",\"version\":0}}"
+#define GET_BECH32 "{\"bech32\":{\"prefix\":\"tgrs\",\"program\":\"751e\",\"version\":16}}"
+#define GET_URI "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4\",\"amount\":42,\"label\":\"l\",\"message\":\"m\",\"scheme\":\"groestlcoin\"}}"
 #define GET_TOP "{\"hash\":\"" GET_PREVIOUS "\",\"height\":42,\"header\":{\"version\":1},\"chain\":\"candidate\"}"
 #define GET_CONFIRMATION "{\"height\":42,\"position\":3}"
 #define GET_TX_DETAILS "{\"segregated\":true,\"coinbase\":false,\"weight\":561,\"value\":100000000,\"spend\":99990000,\"fee\":10000,\"confirmed\":" GET_CONFIRMATION "}"
@@ -86,7 +86,7 @@ BC_AUTO_TEST_CASE(get_hash__invoke__transaction__okay_output)
     BX_DECLARE_COMMAND(get_hash);
     command.set_json_argument({ tx_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("c586389e5e4b3acb9d6c8be1c19ae8ab2795397633176f5a6442a261bbdefc3a\n");
+    BX_REQUIRE_OUTPUT("07e5f6526e981e9f01608a5461d7bf28ef59c5c2372740e7b1b99dce8ab6a5db\n");
 }
 
 BC_AUTO_TEST_CASE(get_locktime__invoke__transaction__okay_output)
@@ -201,7 +201,7 @@ BC_AUTO_TEST_CASE(get_hash__invoke__header__okay_output)
     BX_DECLARE_COMMAND(get_hash);
     command.set_json_argument({ header_json() });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f\n");
+    BX_REQUIRE_OUTPUT("2d6946552b2f6d7584f1043affc073b6c89f2cc3a54b4c7d203a6266cee9409a\n");
 }
 
 BC_AUTO_TEST_CASE(get_version__invoke__header__okay_output)
@@ -286,7 +286,7 @@ BC_AUTO_TEST_CASE(get_checksum__invoke__wrapper__okay_output)
     BX_DECLARE_COMMAND(get_checksum);
     command.set_json_argument({ GET_WRAPPER });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("2743498322\n");
+    BX_REQUIRE_OUTPUT("1266799114\n");
 }
 
 BC_AUTO_TEST_CASE(get_payload__invoke__wrapper__okay_output)
@@ -312,7 +312,7 @@ BC_AUTO_TEST_CASE(get_prefix__invoke__bech32__okay_output)
     BX_DECLARE_COMMAND(get_prefix);
     command.set_json_argument({ GET_BECH32 });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("tb\n");
+    BX_REQUIRE_OUTPUT("tgrs\n");
 }
 
 BC_AUTO_TEST_CASE(get_program__invoke__bech32__okay_output)
@@ -338,7 +338,7 @@ BC_AUTO_TEST_CASE(get_address__invoke__uri__okay_output)
     BX_DECLARE_COMMAND(get_address);
     command.set_json_argument({ GET_URI });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\n");
+    BX_REQUIRE_OUTPUT("1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4\n");
 }
 
 BC_AUTO_TEST_CASE(get_amount__invoke__uri__okay_output)
@@ -370,7 +370,7 @@ BC_AUTO_TEST_CASE(get_scheme__invoke__uri__okay_output)
     BX_DECLARE_COMMAND(get_scheme);
     command.set_json_argument({ GET_URI });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("bitcoin\n");
+    BX_REQUIRE_OUTPUT("groestlcoin\n");
 }
 
 // failures

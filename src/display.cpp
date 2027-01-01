@@ -32,7 +32,7 @@ namespace explorer {
 
 using namespace bc::system::config;
 
-#define BX_HOME_PAGE_URL "https://github.com/libbitcoin/libbitcoin-explorer"
+#define BX_HOME_PAGE_URL "https://github.com/Groestlcoin/libgroestlcoin-explorer"
 
 void display_command_names(std::ostream& stream)
 {

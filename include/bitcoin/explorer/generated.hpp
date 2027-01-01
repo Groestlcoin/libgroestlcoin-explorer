@@ -231,11 +231,11 @@ namespace explorer {
  * Various shared localizable strings.
  */
 #define BX_COMMANDS_HEADER \
-    "Info: The bx commands are:"
+    "Info: The gx commands are:"
 #define BX_COMMANDS_HOME_PAGE \
-    "Bitcoin Explorer home page:"
+    "Groestlcoin Explorer home page:"
 #define BX_COMMAND_USAGE \
-    "Usage: bx COMMAND [--help]"
+    "Usage: gx COMMAND [--help]"
 #define BX_CONFIG_DESCRIPTION \
     "The path to the configuration settings file."
 #define BX_CONNECTION_FAILURE \
@@ -245,7 +245,7 @@ namespace explorer {
 #define BX_HELP_DESCRIPTION \
     "Get a description and instructions for this command."
 #define BX_INVALID_COMMAND \
-    "'{}' is not a bx command. Enter 'bx help' for a list of commands."
+    "'{}' is not a gx command. Enter 'gx help' for a list of commands."
 #define BX_INVALID_PARAMETER \
     "Error: {}"
 #define BX_NETWORK_DESCRIPTION \

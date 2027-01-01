@@ -24,34 +24,34 @@ BX_USING_NAMESPACES()
 BC_AUTO_TEST_SUITE(offline)
 BC_AUTO_TEST_SUITE(uri_decode__invoke)
 
-#define URI_DECODE_BIP21_ADDRESS "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_BIP21_ADDRESS "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_BIP21_ADDRESS_LABEL "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\",\"label\":\"Luke-Jr\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_BIP21_ADDRESS_LABEL "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4\",\"label\":\"Luke-Jr\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_BIP21_ADDRESS_AMOUNT_LABEL "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\",\"amount\":2030000000,\"label\":\"Luke-Jr\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_BIP21_ADDRESS_AMOUNT_LABEL "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4\",\"amount\":2030000000,\"label\":\"Luke-Jr\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_BIP21_ADDRESS_AMOUNT_LABEL_MESSAGE "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L\",\"amount\":5000000000,\"label\":\"Luke-Jr\",\"message\":\"Donation for project xyz\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_BIP21_ADDRESS_AMOUNT_LABEL_MESSAGE "{\"uri\":{\"address\":\"1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4\",\"amount\":5000000000,\"label\":\"Luke-Jr\",\"message\":\"Donation for project xyz\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_EMPTY "{\"uri\":{\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_EMPTY "{\"uri\":{\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_ADDRESS "{\"uri\":{\"address\":\"1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_ADDRESS "{\"uri\":{\"address\":\"1HT7xU2Ngenf7D4yocz2SAcnNLW7pUvQfU\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_WITNESS_ADDRESS "{\"uri\":{\"address\":\"bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_WITNESS_ADDRESS "{\"uri\":{\"address\":\"grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_AMOUNT "{\"uri\":{\"amount\":10000120000,\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_AMOUNT "{\"uri\":{\"amount\":10000120000,\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_LABEL "{\"uri\":{\"label\":\"&=\\\\n#\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_LABEL "{\"uri\":{\"label\":\"&=\\\\n#\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_MESSAGE "{\"uri\":{\"message\":\"hello bitcoin\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_MESSAGE "{\"uri\":{\"message\":\"hello bitcoin\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_PAYMENT_REQUEST "{\"uri\":{\"r\":\"http://example.com?purchase=shoes&user=bob\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_PAYMENT_REQUEST "{\"uri\":{\"r\":\"http://example.com?purchase=shoes&user=bob\",\"scheme\":\"groestlcoin\"}}\n"
 
-#define URI_DECODE_COMPOSITE "{\"uri\":{\"address\":\"1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E\",\"amount\":10000120000,\"label\":\"&=\\\\n#\",\"message\":\"hello bitcoin\",\"r\":\"http://example.com?purchase=shoes&user=bob\",\"scheme\":\"bitcoin\"}}\n"
+#define URI_DECODE_COMPOSITE "{\"uri\":{\"address\":\"1HT7xU2Ngenf7D4yocz2SAcnNLW7pUvQfU\",\"amount\":10000120000,\"label\":\"&=\\\\n#\",\"message\":\"hello bitcoin\",\"r\":\"http://example.com?purchase=shoes&user=bob\",\"scheme\":\"groestlcoin\"}}\n"
 
 BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L" });
+    command.set_uri_argument({ "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_BIP21_ADDRESS);
 }
@@ -59,7 +59,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_label__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L?label=Luke-Jr" });
+    command.set_uri_argument({ "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4?label=Luke-Jr" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_BIP21_ADDRESS_LABEL);
 }
@@ -67,7 +67,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_label__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_amount_label__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L?amount=20.3&label=Luke-Jr" });
+    command.set_uri_argument({ "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4?amount=20.3&label=Luke-Jr" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_BIP21_ADDRESS_AMOUNT_LABEL);
 }
@@ -75,7 +75,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_amount_label__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_amount_label_message__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L?amount=50&label=Luke-Jr&message=Donation%20for%20project%20xyz" });
+    command.set_uri_argument({ "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4?amount=50&label=Luke-Jr&message=Donation%20for%20project%20xyz" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_BIP21_ADDRESS_AMOUNT_LABEL_MESSAGE);
 }
@@ -83,7 +83,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_amount_label_message__okay_o
 BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_extra_valid__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L?somethingyoudontunderstand=50&somethingelseyoudontget=999" });
+    command.set_uri_argument({ "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4?somethingyoudontunderstand=50&somethingelseyoudontget=999" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_BIP21_ADDRESS);
 }
@@ -91,7 +91,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__bip21_address_extra_valid__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__lower_case_scheme_empty__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:" });
+    command.set_uri_argument({ "groestlcoin:" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_EMPTY);
 }
@@ -99,7 +99,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__lower_case_scheme_empty__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__upper_case_scheme_empty__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "BITCOIN:" });
+    command.set_uri_argument({ "GROESTLCOIN:" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_EMPTY);
 }
@@ -107,7 +107,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__upper_case_scheme_empty__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__address__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E" });
+    command.set_uri_argument({ "groestlcoin:1HT7xU2Ngenf7D4yocz2SAcnNLW7pUvQfU" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_ADDRESS);
 }
@@ -115,7 +115,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__address__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__witness_address__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" });
+    command.set_uri_argument({ "groestlcoin:grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_WITNESS_ADDRESS);
 }
@@ -123,7 +123,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__witness_address__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__amount__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:?amount=100.0012" });
+    command.set_uri_argument({ "groestlcoin:?amount=100.0012" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_AMOUNT);
 }
@@ -131,7 +131,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__amount__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__label__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:?label=%26%3D%5Cn%23" });
+    command.set_uri_argument({ "groestlcoin:?label=%26%3D%5Cn%23" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_LABEL);
 }
@@ -139,7 +139,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__label__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__message__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:?message=hello%20bitcoin" });
+    command.set_uri_argument({ "groestlcoin:?message=hello%20bitcoin" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_MESSAGE);
 }
@@ -147,7 +147,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__message__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__payment_request__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bitcoin:?r=http%3A%2F%2Fexample.com%3Fpurchase%3Dshoes%26user%3Dbob" });
+    command.set_uri_argument({ "groestlcoin:?r=http%3A%2F%2Fexample.com%3Fpurchase%3Dshoes%26user%3Dbob" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_PAYMENT_REQUEST);
 }
@@ -155,7 +155,7 @@ BC_AUTO_TEST_CASE(uri_decode__invoke__payment_request__okay_output)
 BC_AUTO_TEST_CASE(uri_decode__invoke__composite__okay_output)
 {
     BX_DECLARE_COMMAND(uri_decode);
-    command.set_uri_argument({ "bItCoIn:1HT7xU2Ngenf7D4yocz2SAcnNLW7rK8d4E?amount=100.0012&label=%26%3D%5Cn%23&message=hello%20bitcoin&r=http%3A%2F%2Fexample.com%3Fpurchase%3Dshoes%26user%3Dbob" });
+    command.set_uri_argument({ "gRoEsTlCoIn:1HT7xU2Ngenf7D4yocz2SAcnNLW7pUvQfU?amount=100.0012&label=%26%3D%5Cn%23&message=hello%20bitcoin&r=http%3A%2F%2Fexample.com%3Fpurchase%3Dshoes%26user%3Dbob" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
     BX_REQUIRE_OUTPUT(URI_DECODE_COMPOSITE);
 }

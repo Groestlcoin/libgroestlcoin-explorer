@@ -1,5 +1,5 @@
 """
-pytest configuration for the bx pipeline tests.
+pytest configuration for the gx pipeline tests.
 """
 
 from __future__ import annotations
@@ -17,16 +17,16 @@ def pytest_addoption(parser):
     """Add custom command-line options for pytest."""
 
     parser.addoption(
-        "--bx",
+        "--gx",
         action="store",
-        default="bx",
-        help="The bx executable under test (default: bx, from the path)"
+        default="gx",
+        help="The gx executable under test (default: gx, from the path)"
     )
     parser.addoption(
-        "--bx-server-url",
+        "--gx-server-url",
         action="store",
         default=None,
-        help="The url of a mainnet bs native interface, such as "
+        help="The url of a mainnet gs native interface, such as "
              "http://localhost:8180 (default: none, fetch tests skip)"
     )
 
@@ -44,7 +44,7 @@ class Result:
 
 
 class Explorer:
-    """Runs bx commands as processes, each piped to the next."""
+    """Runs gx commands as processes, each piped to the next."""
 
     def __init__(self, path: str):
         self.path = path
@@ -100,18 +100,18 @@ class Explorer:
 
 
 @pytest.fixture(scope="session")
-def bx(request) -> Explorer:
-    path = shutil.which(request.config.getoption("--bx"))
+def gx(request) -> Explorer:
+    path = shutil.which(request.config.getoption("--gx"))
     if path is None:
-        pytest.exit("bx not found, set --bx=<path>", returncode=4)
+        pytest.exit("gx not found, set --gx=<path>", returncode=4)
 
     return Explorer(path)
 
 
 @pytest.fixture(scope="session")
 def server_url(request) -> str:
-    url = request.config.getoption("--bx-server-url")
+    url = request.config.getoption("--gx-server-url")
     if not url:
-        pytest.skip("requires --bx-server-url")
+        pytest.skip("requires --gx-server-url")
 
     return url

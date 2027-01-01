@@ -60,7 +60,7 @@ console_result hd_to_account::invoke(std::ostream& output,
         return console_result::failure;
     }
 
-    auto network = btc_mainnet;
+    auto network = grs_mainnet;
     network.hd = { secret_version, public_version };
     network.coin = coin;
 

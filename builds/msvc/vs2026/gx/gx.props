@@ -8,12 +8,12 @@
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
   <PropertyGroup>
-    <_PropertySheetDisplayName>bx Settings</_PropertySheetDisplayName>
+    <_PropertySheetDisplayName>gx Settings</_PropertySheetDisplayName>
     <GenerateManifest>false</GenerateManifest>
   </PropertyGroup>
 
   <ItemGroup Label="BuildOptionsExtension">
-    <PropertyPageSchema Condition="Exists('$(MSBuildThisFileDirectory)bx.xml')" Include="$(MSBuildThisFileDirectory)bx.xml" />
+    <PropertyPageSchema Condition="Exists('$(MSBuildThisFileDirectory)gx.xml')" Include="$(MSBuildThisFileDirectory)gx.xml" />
   </ItemGroup>
 
   <ItemDefinitionGroup>

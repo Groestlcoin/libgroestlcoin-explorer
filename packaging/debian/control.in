@@ -1,12 +1,12 @@
-Package: libbitcoin-explorer
+Package: libgroestlcoin-explorer
 Version: @VERSION@
 Architecture: @ARCHITECTURE@
 Installed-Size: @INSTALLED_SIZE@
-Maintainer: libbitcoin developers <eric@voskuil.org>
+Maintainer: Groestlcoin developers <groestlcoin@protonmail.com>
 Section: net
 Priority: optional
-Homepage: https://github.com/libbitcoin/libbitcoin-explorer
-Description:  Bitcoin Explorer (bx) is a command line tool for bitcoin
-  keys, addresses, trnsactions, scripts nd encodings, and
-  for queries of a libbitcoin server.
+Homepage: https://github.com/Groestlcoin/libgroestlcoin-explorer
+Description:  Groestlcoin Explorer (gx) is a command line tool for Groestlcoin
+  keys, addresses, transactions, scripts and encodings, and
+  for queries of a libgroestlcoin server.
 

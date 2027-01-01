@@ -30,19 +30,19 @@ BC_AUTO_TEST_SUITE(script_to_witness__invoke)
 BC_AUTO_TEST_CASE(script_to_witness__invoke__mainnet__okay_output)
 {
     BX_DECLARE_COMMAND(script_to_witness);
-    command.set_prefix_option({ "bc" });
+    command.set_prefix_option({ "grs" });
     command.set_script_argument({ SCRIPT_TO_WITNESS_SCRIPT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("bc1q3039wrwehsr9av7suufjcnnmue8umptqhey6dntmwthrfyrs7xzqmsl4ur\n");
+    BX_REQUIRE_OUTPUT("grs1q3039wrwehsr9av7suufjcnnmue8umptqhey6dntmwthrfyrs7xzq5tqen8\n");
 }
 
 BC_AUTO_TEST_CASE(script_to_witness__invoke__testnet__okay_output)
 {
     BX_DECLARE_COMMAND(script_to_witness);
-    command.set_prefix_option({ "tb" });
+    command.set_prefix_option({ "tgrs" });
     command.set_script_argument({ SCRIPT_TO_WITNESS_SCRIPT });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("tb1q3039wrwehsr9av7suufjcnnmue8umptqhey6dntmwthrfyrs7xzqvcf6xv\n");
+    BX_REQUIRE_OUTPUT("tgrs1q3039wrwehsr9av7suufjcnnmue8umptqhey6dntmwthrfyrs7xzqlyy8vj\n");
 }
 
 BC_AUTO_TEST_CASE(script_to_witness__invoke__invalid_prefix__failure_error)

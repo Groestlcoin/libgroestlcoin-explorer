@@ -1,10 +1,10 @@
 """
-Multiple stage bx pipelines, without a server.
+Multiple stage gx pipelines, without a server.
 
 All keys are published test vectors.
 
 Run with:
-    pytest test_pipelines.py --bx=<path>
+    pytest test_pipelines.py --gx=<path>
 """
 
 from __future__ import annotations
@@ -36,23 +36,23 @@ ROOT = ("mnemonic-encode", "mnemonic-to-seed", "hd-new")
 
 # ─── Known answers ───────────────────────────────────────────────────────────
 
-def test_bip39_words(bx):
-    assert bx.pipe(ENTROPY, "mnemonic-encode") == WORDS
+def test_bip39_words(gx):
+    assert gx.pipe(ENTROPY, "mnemonic-encode") == WORDS
 
 
-def test_bip39_seed_with_passphrase(bx):
-    assert bx.pipe(ENTROPY, "mnemonic-encode", "mnemonic-to-seed -p TREZOR") \
+def test_bip39_seed_with_passphrase(gx):
+    assert gx.pipe(ENTROPY, "mnemonic-encode", "mnemonic-to-seed -p TREZOR") \
         == ("c55257c360c07c72029aebc1b53c05ed0362ada38ead3e3e9efa3708e5349553"
             "1f09a6987599d18264c1e1c92f2cf141630c7a3c4ab7c81b2f001698e7463b04")
 
 
-def test_bip32_vector_1_master(bx):
-    assert bx.pipe(SEED, "hd-new") == XPRV
-    assert bx.pipe(SEED, "hd-new", "hd-to-public") == XPUB
+def test_bip32_vector_1_master(gx):
+    assert gx.pipe(SEED, "hd-new") == XPRV
+    assert gx.pipe(SEED, "hd-new", "hd-to-public") == XPUB
 
 
-def test_bip32_vector_1_deepest(bx):
-    assert bx.pipe(SEED, "hd-new", "hd-derive -p m/0h/1/2h/2/1000000000",
+def test_bip32_vector_1_deepest(gx):
+    assert gx.pipe(SEED, "hd-new", "hd-derive -p m/0h/1/2h/2/1000000000",
         "hd-to-public") == (
             "xpub6H1LXWLaKsWFhvm6RVpEL9P4KfRZSW7abD2ttkWP3SSQvnyA8FSVqNTEcYFgJ"
             "S2UaFcxupHiYkro49S8yGasTvXEYBVPamhGW6cFJodrTHy")
@@ -70,21 +70,21 @@ def test_bip32_vector_1_deepest(bx):
     ("m/86h/0h/0h/0/0", ("ec-to-public", "ec-to-taproot"),
         "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr"),
 ], ids=["bip44", "bip84-receive", "bip84-change", "bip84-wif", "bip86"])
-def test_entropy_to_account_key(bx, path, stages, expected):
-    assert bx.pipe(ENTROPY, *ROOT, f"hd-derive -p {path}", "hd-to-ec",
+def test_entropy_to_account_key(gx, path, stages, expected):
+    assert gx.pipe(ENTROPY, *ROOT, f"hd-derive -p {path}", "hd-to-ec",
         *stages) == expected
 
 
-def test_genesis_header_hash(bx):
+def test_genesis_header_hash(gx):
     header = ("01000000" + "00" * 32 +
         "3ba3edfd7a7b12b27ac72c3e67768f617fc81bc3888a51323a9fb8aa4b1e5e4a"
         "29ab5f49ffff001d1dac2b7c")
-    assert bx.pipe(header, "bitcoin256") == \
+    assert gx.pipe(header, "bitcoin256") == \
         "6fe28c0ab6f1b372c1a6a246ae63f74f931e8365e15a089c68d6190000000000"
 
 
-def test_text_sha256(bx):
-    assert bx.pipe("abc", "base16-encode", "sha256") == \
+def test_text_sha256(gx):
+    assert gx.pipe("abc", "base16-encode", "sha256") == \
         "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 
 
@@ -100,23 +100,23 @@ def test_text_sha256(bx):
     ("dice-entropy", "012345" * 8 + "0123"),
 ], ids=["hd-derive", "hd-to-account", "hd-convert", "bech32-decode",
     "dsc-decode", "dsc-derive", "dice-entropy"])
-def test_trailing_newline_equals_argument(bx, command, value):
-    assert bx.pipe(value + "\n", command) == bx.call(*command.split(), value)
+def test_trailing_newline_equals_argument(gx, command, value):
+    assert gx.pipe(value + "\n", command) == gx.call(*command.split(), value)
 
 
-def test_binary_keeps_inner_whitespace(bx):
-    assert bx.pipe("000aff0d20000aff", "base16-decode", "base16-encode") == \
+def test_binary_keeps_inner_whitespace(gx):
+    assert gx.pipe("000aff0d20000aff", "base16-decode", "base16-encode") == \
         "000aff0d20000aff"
 
 
-def test_binary_trims_surrounding_whitespace(bx):
-    assert bx.pipe("0a2000ff0d20000d0a", "base16-decode", "base16-encode") == \
+def test_binary_trims_surrounding_whitespace(gx):
+    assert gx.pipe("0a2000ff0d20000d0a", "base16-decode", "base16-encode") == \
         "00ff0d2000"
 
 
-def test_message_trims_newline(bx):
+def test_message_trims_newline(gx):
     sign = f"message-sign {WIF}"
-    assert bx.pipe("hello\n", sign) == bx.pipe("hello", sign)
+    assert gx.pipe("hello\n", sign) == gx.pipe("hello", sign)
 
 
 # ─── Round trips ─────────────────────────────────────────────────────────────
@@ -130,73 +130,73 @@ def test_message_trims_newline(bx):
     (CONTRACT, ("script-encode", "script-decode")),
     ("20999999.9769", ("btc-to-satoshi", "satoshi-to-btc")),
 ], ids=["wif", "base58", "base16-base64", "script", "btc"])
-def test_round_trip(bx, value, stages):
-    assert bx.pipe(value, *stages) == value
+def test_round_trip(gx, value, stages):
+    assert gx.pipe(value, *stages) == value
 
 
-def test_slip39_two_of_three(bx):
+def test_slip39_two_of_three(gx):
     secret = "bb54aac4b89dc868ba37d9cc21b2cece"
-    shares = bx.pipe("00" * 12,
+    shares = gx.pipe("00" * 12,
         f"slip39-split -s {secret} -g 2/3 -e 0").splitlines()
     assert len(shares) == 3
-    assert bx.pipe("\n".join(shares[1:]), "slip39-combine") == secret
+    assert gx.pipe("\n".join(shares[1:]), "slip39-combine") == secret
 
 
 # ─── Two routes to one result ────────────────────────────────────────────────
 
-def test_address_by_hash_and_by_key(bx):
-    assert bx.pipe(POINT, "ec-to-address") == ADDRESS
-    assert bx.pipe(POINT, "bitcoin160", "address-encode") == ADDRESS
+def test_address_by_hash_and_by_key(gx):
+    assert gx.pipe(POINT, "ec-to-address") == ADDRESS
+    assert gx.pipe(POINT, "bitcoin160", "address-encode") == ADDRESS
 
 
-def test_witness_address_by_hash_and_by_key(bx):
-    assert bx.pipe(POINT, "ec-to-witness") == WITNESS
-    assert bx.pipe(POINT, "bitcoin160", "bech32-encode") == WITNESS
+def test_witness_address_by_hash_and_by_key(gx):
+    assert gx.pipe(POINT, "ec-to-witness") == WITNESS
+    assert gx.pipe(POINT, "bitcoin160", "bech32-encode") == WITNESS
 
 
-def test_bitcoin160_by_parts(bx):
-    assert bx.pipe(POINT, "bitcoin160") == KEY_HASH
-    assert bx.pipe(POINT, "sha256", "ripemd160") == KEY_HASH
+def test_bitcoin160_by_parts(gx):
+    assert gx.pipe(POINT, "bitcoin160") == KEY_HASH
+    assert gx.pipe(POINT, "sha256", "ripemd160") == KEY_HASH
 
 
-def test_private_and_public_derivation(bx):
-    assert bx.pipe(ENTROPY, *ROOT, "hd-derive -p m/84h/0h/0h/0/5",
-        "hd-to-public") == bx.pipe(ENTROPY, *ROOT, "hd-derive -p m/84h/0h/0h",
+def test_private_and_public_derivation(gx):
+    assert gx.pipe(ENTROPY, *ROOT, "hd-derive -p m/84h/0h/0h/0/5",
+        "hd-to-public") == gx.pipe(ENTROPY, *ROOT, "hd-derive -p m/84h/0h/0h",
         "hd-to-public", "hd-derive -p m/0/5")
 
 
 # ─── Sign and validate ───────────────────────────────────────────────────────
 
 @pytest.fixture(scope="module")
-def unsigned(bx):
+def unsigned(gx):
     point = "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
-    return bx.call("tx-encode", "-i", f"{point}:0", "-o", f"{CONTRACT}:1000")
+    return gx.call("tx-encode", "-i", f"{point}:0", "-o", f"{CONTRACT}:1000")
 
 
 @pytest.fixture(scope="module")
-def endorsement(bx, unsigned):
-    return bx.pipe(unsigned, ["input-sign", SECRET, CONTRACT])
+def endorsement(gx, unsigned):
+    return gx.pipe(unsigned, ["input-sign", SECRET, CONTRACT])
 
 
-def test_message_signature(bx):
-    signature = bx.pipe("hello bx", f"message-sign {WIF}")
+def test_message_signature(gx):
+    signature = gx.pipe("hello gx", f"message-sign {WIF}")
     validate = ["message-validate", ADDRESS, signature]
-    assert bx.run("hello bx", validate).codes == [0]
-    assert bx.run("hello by", validate).codes == [1]
+    assert gx.run("hello gx", validate).codes == [0]
+    assert gx.run("hello by", validate).codes == [1]
 
 
-def test_input_signature(bx, unsigned, endorsement):
+def test_input_signature(gx, unsigned, endorsement):
     other = CONTRACT.replace("[751e", "[851e")
-    assert bx.run(unsigned,
+    assert gx.run(unsigned,
         ["input-validate", POINT, CONTRACT, endorsement]).codes == [0]
-    assert bx.run(unsigned,
+    assert gx.run(unsigned,
         ["input-validate", POINT, other, endorsement]).codes == [1]
 
 
-def test_signed_transaction_hash(bx, unsigned, endorsement):
-    signed = bx.pipe(unsigned, ["input-set", f"[{endorsement}] [{POINT}]"])
+def test_signed_transaction_hash(gx, unsigned, endorsement):
+    signed = gx.pipe(unsigned, ["input-set", f"[{endorsement}] [{POINT}]"])
     once = hashlib.sha256(bytes.fromhex(signed)).digest()
-    assert json.loads(bx.pipe(signed, "tx-decode"))["hash"] == \
+    assert json.loads(gx.pipe(signed, "tx-decode"))["hash"] == \
         hashlib.sha256(once).digest()[::-1].hex()
 
 
@@ -215,9 +215,9 @@ def test_signed_transaction_hash(bx, unsigned, endorsement):
 ], ids=["address-checksum", "wif-checksum", "mnemonic-checksum", "zero-secret",
     "odd-base16", "empty-secret", "empty-address", "first-stage",
     "truncated-tx"])
-def test_failure(bx, value, stages):
+def test_failure(gx, value, stages):
     """Each stage fails with a message, and nothing is output."""
-    result = bx.run(value, *stages)
+    result = gx.run(value, *stages)
     assert all(result.codes)
     assert all(result.errors)
     assert result.data == b""

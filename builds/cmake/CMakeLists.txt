@@ -515,7 +515,7 @@ if ( with-console )
       VERSION ${PROJECT_VERSION}
       SOVERSION ${PROJECT_VERSION_MAJOR}
       EXPORT_NAME explorer
-      OUTPUT_NAME bx
+      OUTPUT_NAME gx
   )
 endif()
 

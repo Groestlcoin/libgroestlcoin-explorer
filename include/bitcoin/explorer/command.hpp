@@ -31,12 +31,12 @@
 namespace libbitcoin {
 namespace explorer {
 
-#define BX_PROGRAM_NAME "bx"
+#define BX_PROGRAM_NAME "gx"
 #define BX_HELP_VARIABLE "help"
 #define BX_CONFIG_VARIABLE "config"
 #define BX_NETWORK_VARIABLE "network"
 /**
- * Base class for definition of each Bitcoin Explorer command.
+ * Base class for definition of each Groestlcoin Explorer command.
  */
 class BCX_API command
 {

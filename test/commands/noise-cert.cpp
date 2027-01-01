@@ -24,11 +24,11 @@ BX_USING_NAMESPACES()
 BC_AUTO_TEST_SUITE(offline)
 BC_AUTO_TEST_SUITE(noise_cert__invoke)
 
-#define NOISE_CERT_AUTHORITY "25QEpmYFaFWYQjKgNAWXYx1kbRTedtf5vHjDME7odqyYC8H6ND"
-#define NOISE_CERT_SERVER "9bjktHscc8646ByxhrhYvbmU53kJCCNDjdtj4UBr6BE9WeJDyjF"
+#define NOISE_CERT_AUTHORITY "25QEpmYFaFWYQjKgNAWXYx1kbRTedtf5vHjDME7odqyY9sExyn"
+#define NOISE_CERT_SERVER "9bjktHscc8646ByxhrhYvbmU53kJCCNDjdtj4UBr6BE9WZcYfk3"
 #define NOISE_CERT_AUXILIARY "55ecfd017c7b5ddc8cb19c6af2891e9f56206be5e704e49e05acc9bd0407279f"
-#define NOISE_CERT_ZERO_AUXILIARY "1116HHrouQpWCg1ukz7WAxKhEJUNBnryHvvbp35SfdcMLBbZrc9biGDfTrQn95wMZAzHkYrnWH94pKyDJKaQmwutGqPiJYo3vpm7uXgFyJ"
-#define NOISE_CERT_WITH_AUXILIARY "1116HHrouQpWD22NviaNRfWxKcikV6Hn5dPW3wtUxXNcMPXcHbR5KJacQNnKDtmdrKYHAtEgToywcN8cJcwukPi3BYGdhCNehngXAxoE3z"
+#define NOISE_CERT_ZERO_AUXILIARY "1116HHrouQpWCg1ukz7WAxKhEJUNBnryHvvbp35SfdcMLBbZrc9biGDfTrQn95wMZAzHkYrnWH94pKyDJKaQmwutGqPiJYo3vpm7wfTGHP"
+#define NOISE_CERT_WITH_AUXILIARY "1116HHrouQpWD22NviaNRfWxKcikV6Hn5dPW3wtUxXNcMPXcHbR5KJacQNnKDtmdrKYHAtEgToywcN8cJcwukPi3BYGdhCNehngXAQ2vt8"
 
 BC_AUTO_TEST_CASE(noise_cert__invoke__zero_auxiliary__okay_output)
 {
@@ -95,7 +95,7 @@ BC_AUTO_TEST_CASE(noise_cert__invoke__server_key_prefix__failure_error)
 {
     BX_DECLARE_COMMAND(noise_cert);
     command.set_valid_from_option(1700000000);
-    command.set_server_public_key_argument({ "JBNL3emnm3E2cCkWnFbM6hFiWFQ8cU6PBG2HWpHLZvwRqmueP3t" });
+    command.set_server_public_key_argument({ "JBNL3emnm3E2cCkWnFbM6hFiWFQ8cU6PBG2HWpHLZvwRqpgjDG9" });
     command.set_authority_private_key_argument({ NOISE_CERT_AUTHORITY });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_NOISE_CERT_INVALID_SERVER "\n");
@@ -106,7 +106,7 @@ BC_AUTO_TEST_CASE(noise_cert__invoke__short_secret__failure_error)
     BX_DECLARE_COMMAND(noise_cert);
     command.set_valid_from_option(1700000000);
     command.set_server_public_key_argument({ NOISE_CERT_SERVER });
-    command.set_authority_private_key_argument({ "F8z47vJMDoZwmUo5LpvbRhVufAfS8AzJWcr1xXzh4r6bhyNZ" });
+    command.set_authority_private_key_argument({ "F8z47vJMDoZwmUo5LpvbRhVufAfS8AzJWcr1xXzh4r68xpLJ" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_NOISE_CERT_INVALID_KEY "\n");
 }
@@ -116,7 +116,7 @@ BC_AUTO_TEST_CASE(noise_cert__invoke__zero_secret__failure_error)
     BX_DECLARE_COMMAND(noise_cert);
     command.set_valid_from_option(1700000000);
     command.set_server_public_key_argument({ NOISE_CERT_SERVER });
-    command.set_authority_private_key_argument({ "11111111111111111111111111111111273Yts" });
+    command.set_authority_private_key_argument({ "111111111111111111111111111111116AuC9m" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_NOISE_CERT_INVALID_KEY "\n");
 }

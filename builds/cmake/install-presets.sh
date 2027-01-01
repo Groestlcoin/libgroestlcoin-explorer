@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 ###############################################################################
-#  Copyright (c) 2014-2027 libbitcoin-explorer developers (see COPYING).
+#  Copyright (c) 2014-2027 libgroestlcoin-explorer developers (see COPYING).
 #
 #         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
 #
 ###############################################################################
-# Script managing the build and installation of libbitcoin-explorer and its dependencies.
+# Script managing the build and installation of libgroestlcoin-explorer and its dependencies.
 #
 # Script options:
 
@@ -81,25 +81,25 @@ if [[ -z ${secp256k1_TAG} ]]; then
     secp256k1_TAG="v0.8.0"
 fi
 
-if [[ -z ${libbitcoin_system_OWNER} ]]; then
-    libbitcoin_system_OWNER="libbitcoin"
+if [[ -z ${libgroestlcoin_system_OWNER} ]]; then
+    libgroestlcoin_system_OWNER="Groestlcoin"
 fi
-if [[ -z ${libbitcoin_system_TAG} ]]; then
-    libbitcoin_system_TAG="master"
-fi
-
-if [[ -z ${libbitcoin_network_OWNER} ]]; then
-    libbitcoin_network_OWNER="libbitcoin"
-fi
-if [[ -z ${libbitcoin_network_TAG} ]]; then
-    libbitcoin_network_TAG="master"
+if [[ -z ${libgroestlcoin_system_TAG} ]]; then
+    libgroestlcoin_system_TAG="master"
 fi
 
-if [[ -z ${libbitcoin_explorer_OWNER} ]]; then
-    libbitcoin_explorer_OWNER="libbitcoin"
+if [[ -z ${libgroestlcoin_network_OWNER} ]]; then
+    libgroestlcoin_network_OWNER="Groestlcoin"
 fi
-if [[ -z ${libbitcoin_explorer_TAG} ]]; then
-    libbitcoin_explorer_TAG="master"
+if [[ -z ${libgroestlcoin_network_TAG} ]]; then
+    libgroestlcoin_network_TAG="master"
+fi
+
+if [[ -z ${libgroestlcoin_explorer_OWNER} ]]; then
+    libgroestlcoin_explorer_OWNER="Groestlcoin"
+fi
+if [[ -z ${libgroestlcoin_explorer_TAG} ]]; then
+    libgroestlcoin_explorer_TAG="master"
 fi
 
 main()
@@ -503,20 +503,20 @@ main()
         "-DSECP256K1_ENABLE_MODULE_RECOVERY=ON"
         "-DSECP256K1_ENABLE_MODULE_SCHNORRSIG=ON")
 
-    libbitcoin_system_FLAGS=()
+    libgroestlcoin_system_FLAGS=()
 
-    libbitcoin_system_OPTIONS=(
+    libgroestlcoin_system_OPTIONS=(
         "-Dwith-tests:BOOL=OFF"
         "-Dwith-console:BOOL=OFF")
 
-    libbitcoin_network_FLAGS=()
+    libgroestlcoin_network_FLAGS=()
 
-    libbitcoin_network_OPTIONS=(
+    libgroestlcoin_network_OPTIONS=(
         "-Dwith-tests:BOOL=OFF")
 
-    libbitcoin_explorer_FLAGS=()
+    libgroestlcoin_explorer_FLAGS=()
 
-    libbitcoin_explorer_OPTIONS=()
+    libgroestlcoin_explorer_OPTIONS=()
 
     if [[ ${BUILD_LIMIT} == "external" ]] ||
        [[ ${BUILD_LIMIT} == "dependencies" ]] ||
@@ -536,42 +536,42 @@ main()
 
     if [[ ${BUILD_LIMIT} == "dependencies" ]] ||
        [[ ${BUILD_LIMIT} == "none" ]]; then
-        source_github "${libbitcoin_system_OWNER}" "libbitcoin-system" "${libbitcoin_system_TAG}"
+        source_github "${libgroestlcoin_system_OWNER}" "libgroestlcoin-system" "${libgroestlcoin_system_TAG}"
         local SAVE_CPPFLAGS="${CPPFLAGS}"
-        export CPPFLAGS="${CPPFLAGS} ${libbitcoin_system_FLAGS[@]}"
-        build_preset "libbitcoin-system" "builds/cmake" "." "${PARALLEL}" "${libbitcoin_system_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
-        install_cmake "libbitcoin-system" "."
+        export CPPFLAGS="${CPPFLAGS} ${libgroestlcoin_system_FLAGS[@]}"
+        build_preset "libgroestlcoin-system" "builds/cmake" "." "${PARALLEL}" "${libgroestlcoin_system_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
+        install_cmake "libgroestlcoin-system" "."
         if [[ "${BUILD_POST_INSTALL_CLEAN}" == "yes" ]]; then
-            clean_cmake "libbitcoin-system" "."
+            clean_cmake "libgroestlcoin-system" "."
         fi
         export CPPFLAGS="${SAVE_CPPFLAGS}"
     fi
 
     if [[ ${BUILD_LIMIT} == "dependencies" ]] ||
        [[ ${BUILD_LIMIT} == "none" ]]; then
-        source_github "${libbitcoin_network_OWNER}" "libbitcoin-network" "${libbitcoin_network_TAG}"
+        source_github "${libgroestlcoin_network_OWNER}" "libgroestlcoin-network" "${libgroestlcoin_network_TAG}"
         local SAVE_CPPFLAGS="${CPPFLAGS}"
-        export CPPFLAGS="${CPPFLAGS} ${libbitcoin_network_FLAGS[@]}"
-        build_preset "libbitcoin-network" "builds/cmake" "." "${PARALLEL}" "${libbitcoin_network_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
-        install_cmake "libbitcoin-network" "."
+        export CPPFLAGS="${CPPFLAGS} ${libgroestlcoin_network_FLAGS[@]}"
+        build_preset "libgroestlcoin-network" "builds/cmake" "." "${PARALLEL}" "${libgroestlcoin_network_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
+        install_cmake "libgroestlcoin-network" "."
         if [[ "${BUILD_POST_INSTALL_CLEAN}" == "yes" ]]; then
-            clean_cmake "libbitcoin-network" "."
+            clean_cmake "libgroestlcoin-network" "."
         fi
         export CPPFLAGS="${SAVE_CPPFLAGS}"
     fi
 
     if [[ ${BUILD_LIMIT} == "target" ]] ||
        [[ ${BUILD_LIMIT} == "none" ]]; then
-        source_github "${libbitcoin_explorer_OWNER}" "libbitcoin-explorer" "${libbitcoin_explorer_TAG}"
+        source_github "${libgroestlcoin_explorer_OWNER}" "libgroestlcoin-explorer" "${libgroestlcoin_explorer_TAG}"
         local SAVE_CPPFLAGS="${CPPFLAGS}"
-        export CPPFLAGS="${CPPFLAGS} ${libbitcoin_explorer_FLAGS[@]}"
-        build_preset "libbitcoin-explorer" "builds/cmake" "." "${PARALLEL}" "${libbitcoin_explorer_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
+        export CPPFLAGS="${CPPFLAGS} ${libgroestlcoin_explorer_FLAGS[@]}"
+        build_preset "libgroestlcoin-explorer" "builds/cmake" "." "${PARALLEL}" "${libgroestlcoin_explorer_OPTIONS[@]}" "${CONFIGURE_OPTIONS_CMAKE[@]}"
         if ! [[ "${BUILD_SKIP_TESTS}" == "yes" || "${BUILD_SKIP_TEST_RUN}" == "yes" ]]; then
-            test_cmake "libbitcoin-explorer" "." "${PARALLEL}"
+            test_cmake "libgroestlcoin-explorer" "." "${PARALLEL}"
         fi
-        install_cmake "libbitcoin-explorer" "."
+        install_cmake "libgroestlcoin-explorer" "."
         if [[ "${BUILD_POST_INSTALL_CLEAN}" == "yes" ]]; then
-            clean_cmake "libbitcoin-explorer" "."
+            clean_cmake "libgroestlcoin-explorer" "."
         fi
         export CPPFLAGS="${SAVE_CPPFLAGS}"
     fi
@@ -941,19 +941,19 @@ display_constants()
     msg "secp256k1_OWNER                 : ${secp256k1_OWNER}"
     msg "secp256k1_TAG                   : ${secp256k1_TAG}"
 
-    msg "libbitcoin_system_OWNER         : ${libbitcoin_system_OWNER}"
-    msg "libbitcoin_system_TAG           : ${libbitcoin_system_TAG}"
+    msg "libgroestlcoin_system_OWNER         : ${libgroestlcoin_system_OWNER}"
+    msg "libgroestlcoin_system_TAG           : ${libgroestlcoin_system_TAG}"
 
-    msg "libbitcoin_network_OWNER        : ${libbitcoin_network_OWNER}"
-    msg "libbitcoin_network_TAG          : ${libbitcoin_network_TAG}"
+    msg "libgroestlcoin_network_OWNER        : ${libgroestlcoin_network_OWNER}"
+    msg "libgroestlcoin_network_TAG          : ${libgroestlcoin_network_TAG}"
 
-    msg "libbitcoin_explorer_OWNER       : ${libbitcoin_explorer_OWNER}"
-    msg "libbitcoin_explorer_TAG         : ${libbitcoin_explorer_TAG}"
+    msg "libgroestlcoin_explorer_OWNER       : ${libgroestlcoin_explorer_OWNER}"
+    msg "libgroestlcoin_explorer_TAG         : ${libgroestlcoin_explorer_TAG}"
 }
 
 help()
 {
-    msg "Script managing the build and installation of libbitcoin-explorer and its dependencies."
+    msg "Script managing the build and installation of libgroestlcoin-explorer and its dependencies."
     msg ""
     msg "Script options:"
 

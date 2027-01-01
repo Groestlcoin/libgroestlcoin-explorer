@@ -28,8 +28,8 @@ BC_AUTO_TEST_SUITE(embed_address__invoke)
 #define BX_ADDRESS_EMBED_A "Satoshi Nakamoto"
 
 // expectations
-#define BX_ADDRESS_EMBED_A_V0 "168LnUjqoJLie1PW5dTaF2vKUU9Jf6Fe4a"
-#define BX_ADDRESS_EMBED_A_V111 "mkeJ5XppcKmyR7s7oCRx4x8eLTk1Xrso8t"
+#define BX_ADDRESS_EMBED_A_V0 "168LnUjqoJLie1PW5dTaF2vKUU9JdiAgcX"
+#define BX_ADDRESS_EMBED_A_V111 "mkeJ5XppcKmyR7s7oCRx4x8eLTk1dP7ESi"
 
 BC_AUTO_TEST_CASE(address_embed__invoke__mainnet__okay_output)
 {

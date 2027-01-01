@@ -66,13 +66,13 @@ BC_AUTO_TEST_CASE(parser__parse__hd_derive_stdin_newline__loads_argument)
 {
     hd_derive command;
     std::string message;
-    std::stringstream input{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi\n" };
+    std::stringstream input{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH\n" };
     const char* argv[]{ "hd-derive", "--path", "m/0" };
     explorer::parser metadata(command);
     BC_REQUIRE_MESSAGE(metadata.parse(message, input, 3, argv), message);
     std::stringstream text;
     text << command.get_hd_key_argument();
-    BC_REQUIRE_EQUAL(text.str(), "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi");
+    BC_REQUIRE_EQUAL(text.str(), "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__dsc_decode_stdin_newline__loads_argument)
@@ -143,7 +143,7 @@ BC_AUTO_TEST_CASE(parser__parse__hd_derive_invalid_path__false)
     hd_derive command;
     std::string message;
     std::stringstream input{};
-    const char* argv[]{ "hd-derive", "--path", "0'/1", "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const char* argv[]{ "hd-derive", "--path", "0'/1", "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     explorer::parser metadata(command);
     BC_REQUIRE(!metadata.parse(message, input, 4, argv));
 }
@@ -152,20 +152,20 @@ BC_AUTO_TEST_CASE(parser__parse__bech32_decode_stdin_newline__loads_argument)
 {
     bech32_decode command;
     std::string message;
-    std::stringstream input{ "bc1sw50qgdz25j\n" };
+    std::stringstream input{ "grs1sw50qua74jp\n" };
     const char* argv[]{ "bech32-decode" };
     explorer::parser metadata(command);
     BC_REQUIRE_MESSAGE(metadata.parse(message, input, 1, argv), message);
     std::stringstream text;
     text << command.get_address_argument();
-    BC_REQUIRE_EQUAL(text.str(), "bc1sw50qgdz25j");
+    BC_REQUIRE_EQUAL(text.str(), "grs1sw50qua74jp");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__config_relative_paths__rooted_at_config_directory)
 {
     const std::filesystem::path directory{ "parser__parse__config_relative_paths" };
     std::filesystem::create_directories(directory);
-    const auto file = directory / "bx.cfg";
+    const auto file = directory / "gx.cfg";
     std::ofstream{ file } << "[server]\ncert_auth = anchors\ncert_path = client.pem\nkey_path = client.key\nkey_pass = password\ncredential = alice:secret\n";
 
     commands::fetch_height command;
@@ -208,10 +208,10 @@ BC_AUTO_TEST_CASE(parser__parse__no_network__mainnet_defaults)
     BC_REQUIRE_MESSAGE(metadata.parse(message, input, 2, argv), message);
     BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::mainnet);
     BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 128u);
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "bc");
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_scan_setting() }, "spscan");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "grs");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_scan_setting() }, "grsspscan");
     BC_REQUIRE_EQUAL(command.get_prefix_hd_public_setting(), 76067358u);
-    BC_REQUIRE_EQUAL(command.get_prefix_coin_setting(), 0u);
+    BC_REQUIRE_EQUAL(command.get_prefix_coin_setting(), 17u);
 }
 
 BC_AUTO_TEST_CASE(parser__parse__network_option__network_defaults)
@@ -226,10 +226,10 @@ BC_AUTO_TEST_CASE(parser__parse__network_option__network_defaults)
     BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 239u);
     BC_REQUIRE_EQUAL(uint8_t{ command.get_prefix_p2kh_setting() }, 111u);
     BC_REQUIRE_EQUAL(uint8_t{ command.get_prefix_p2sh_setting() }, 196u);
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "tb");
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_setting() }, "tsp");
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_scan_setting() }, "tspscan");
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_spend_setting() }, "tspspend");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "tgrs");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_setting() }, "tgrssp");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_scan_setting() }, "tgrsspscan");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_silent_spend_setting() }, "tgrsspspend");
     BC_REQUIRE_EQUAL(command.get_prefix_hd_private_setting(), 70615956u);
     BC_REQUIRE_EQUAL(command.get_prefix_hd_public_setting(), 70617039u);
     BC_REQUIRE_EQUAL(command.get_prefix_coin_setting(), 1u);
@@ -244,7 +244,7 @@ BC_AUTO_TEST_CASE(parser__parse__network_shortcut__network_defaults)
     explorer::parser metadata(command);
     BC_REQUIRE_MESSAGE(metadata.parse(message, input, 4, argv), message);
     BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::regtest);
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "bcrt");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "grsrt");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__invalid_network__false_message)
@@ -262,7 +262,7 @@ BC_AUTO_TEST_CASE(parser__parse__configured_network__network_defaults)
 {
     const std::filesystem::path directory{ "parser__parse__configured_network" };
     std::filesystem::create_directories(directory);
-    const auto file = directory / "bx.cfg";
+    const auto file = directory / "gx.cfg";
     std::ofstream{ file } << "[bitcoin]\nnetwork = signet\n";
 
     commands::ec_to_wif command;
@@ -277,14 +277,14 @@ BC_AUTO_TEST_CASE(parser__parse__configured_network__network_defaults)
     BC_REQUIRE_MESSAGE(parsed, message);
     BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::signet);
     BC_REQUIRE_EQUAL(uint8_t{ command.get_version_option() }, 239u);
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "tb");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "tgrs");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__network_option_configured_network__option_governs)
 {
     const std::filesystem::path directory{ "parser__parse__network_option_configured_network" };
     std::filesystem::create_directories(directory);
-    const auto file = directory / "bx.cfg";
+    const auto file = directory / "gx.cfg";
     std::ofstream{ file } << "[bitcoin]\nnetwork = regtest\n";
 
     commands::ec_to_wif command;
@@ -298,14 +298,14 @@ BC_AUTO_TEST_CASE(parser__parse__network_option_configured_network__option_gover
 
     BC_REQUIRE_MESSAGE(parsed, message);
     BC_REQUIRE(command.get_bitcoin_network_setting() == system::chain::selection::mainnet);
-    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "bc");
+    BC_REQUIRE_EQUAL(std::string{ command.get_prefix_witness_setting() }, "grs");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__configured_prefix__configured_governs)
 {
     const std::filesystem::path directory{ "parser__parse__configured_prefix" };
     std::filesystem::create_directories(directory);
-    const auto file = directory / "bx.cfg";
+    const auto file = directory / "gx.cfg";
     std::ofstream{ file } << "[prefix]\nwif = 42\nwitness = xy\n";
 
     commands::ec_to_wif command;
@@ -350,13 +350,13 @@ BC_AUTO_TEST_CASE(parser__parse__network_descriptor__network_context)
     commands::dsc_decode command;
     std::string message;
     std::stringstream input;
-    const char* argv[]{ "dsc-decode", "-n", "testnet3", "wpkh(tpubD6NzVbkrYhZ4XgiXtGrdW5XDAPFCL9h7we1vwNCpn8tGbBcgfVYjXyhWo4E1xkh56hjod1RhGjxbaTLV3X4FyWuejifB9jusQ46QzG87VKp/0/*)" };
+    const char* argv[]{ "dsc-decode", "-n", "testnet3", "wpkh(tpubD6NzVbkrYhZ4XgiXtGrdW5XDAPFCL9h7we1vwNCpn8tGbBcgfVYjXyhWo4E1xkh56hjod1RhGjxbaTLV3X4FyWuejifB9jusQ46QzDGM3ha/0/*)" };
     explorer::parser metadata(command);
     BC_REQUIRE_MESSAGE(metadata.parse(message, input, 4, argv), message);
     std::stringstream output;
     std::stringstream error;
     BC_REQUIRE(command.invoke(output, error) == console_result::okay);
-    BC_REQUIRE_EQUAL(output.str(), "{\"descriptor\":\"wpkh(tpubD6NzVbkrYhZ4XgiXtGrdW5XDAPFCL9h7we1vwNCpn8tGbBcgfVYjXyhWo4E1xkh56hjod1RhGjxbaTLV3X4FyWuejifB9jusQ46QzG87VKp/0/*)#qvnrzae8\",\"checksum\":\"qvnrzae8\",\"ranged\":true,\"solvable\":true,\"private\":false}\n");
+    BC_REQUIRE_EQUAL(output.str(), "{\"descriptor\":\"wpkh(tpubD6NzVbkrYhZ4XgiXtGrdW5XDAPFCL9h7we1vwNCpn8tGbBcgfVYjXyhWo4E1xkh56hjod1RhGjxbaTLV3X4FyWuejifB9jusQ46QzDGM3ha/0/*)#dnclmegt\",\"checksum\":\"dnclmegt\",\"ranged\":true,\"solvable\":true,\"private\":false}\n");
 }
 
 BC_AUTO_TEST_CASE(parser__parse__mainnet_descriptor_testnet__false_message)
@@ -364,7 +364,7 @@ BC_AUTO_TEST_CASE(parser__parse__mainnet_descriptor_testnet__false_message)
     commands::dsc_decode command;
     std::string message;
     std::stringstream input;
-    const char* argv[]{ "dsc-decode", "-n", "testnet3", "wpkh([d34db33f/84h/0h/0h]xpub6DJ2dNUysrn5Vt36jH2KLBT2i1auw1tTSSomg8PhqNiUtx8QX2SvC9nrHu81fT41fvDUnhMjEzQgXnQjKEu3oaqMSzhSrHMxyyoEAmUHQbY/0/*)" };
+    const char* argv[]{ "dsc-decode", "-n", "testnet3", "wpkh([d34db33f/84h/0h/0h]xpub6DJ2dNUysrn5Vt36jH2KLBT2i1auw1tTSSomg8PhqNiUtx8QX2SvC9nrHu81fT41fvDUnhMjEzQgXnQjKEu3oaqMSzhSrHMxyyoEAn4dpau/0/*)" };
     explorer::parser metadata(command);
     BC_REQUIRE(!metadata.parse(message, input, 4, argv));
     BC_REQUIRE_EQUAL(message, BX_DSC_DECODE_INVALID);

@@ -48,7 +48,7 @@ BC_AUTO_TEST_CASE(satoshi_to_btc__invoke__max_money_satoshi__okay_output)
         system::chain::selection::mainnet).max_money();
     command.set_satoshi_argument(satoshi);
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("20999999.9769\n");
+    BX_REQUIRE_OUTPUT("10321919.9987904\n");
 }
 
 BC_AUTO_TEST_CASE(satoshi_to_btc__invoke__max_uint64_satoshi__okay_output)

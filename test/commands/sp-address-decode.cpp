@@ -26,25 +26,25 @@ BC_AUTO_TEST_SUITE(sp_address_decode__invoke)
 BC_AUTO_TEST_CASE(sp_address_decode__invoke__mainnet__okay_output)
 {
     BX_DECLARE_COMMAND(sp_address_decode);
-    command.set_address_argument({ "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv" });
+    command.set_address_argument({ "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("{\"silent\":{\"prefix\":\"sp\",\"scan\":\"0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\"}}\n");
+    BX_REQUIRE_OUTPUT("{\"silent\":{\"prefix\":\"grssp\",\"scan\":\"0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\"}}\n");
 }
 
 BC_AUTO_TEST_CASE(sp_address_decode__invoke__testnet__okay_output)
 {
     BX_DECLARE_COMMAND(sp_address_decode);
-    command.set_address_argument({ "tsp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc3wk4yh" });
+    command.set_address_argument({ "tgrssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc76nh05" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("{\"silent\":{\"prefix\":\"tsp\",\"scan\":\"0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\"}}\n");
+    BX_REQUIRE_OUTPUT("{\"silent\":{\"prefix\":\"tgrssp\",\"scan\":\"0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\"}}\n");
 }
 
 BC_AUTO_TEST_CASE(sp_address_decode__invoke__version_one__okay_output)
 {
     BX_DECLARE_COMMAND(sp_address_decode);
-    command.set_address_argument({ "sp1pqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xm02m0h0shlamj" });
+    command.set_address_argument({ "grssp1pqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xm02m0h0swspep" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("{\"silent\":{\"prefix\":\"sp\",\"scan\":\"0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\"}}\n");
+    BX_REQUIRE_OUTPUT("{\"silent\":{\"prefix\":\"grssp\",\"scan\":\"0220bcfac5b99e04ad1a06ddfb016ee13582609d60b6291e98d01a9bc9a16c96d4\",\"spend\":\"025cc9856d6f8375350e123978daac200c260cb5b5ae83106cab90484dcd8fcf36\"}}\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

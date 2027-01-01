@@ -21,7 +21,7 @@ namespace tls = network::tls;
 namespace ws = network::ws;
 using request_t = http::message<true, http::string_body>;
 
-constexpr auto user_agent = "libbitcoin-explorer";
+constexpr auto user_agent = "libgroestlcoin-explorer";
 constexpr auto version_prefix = "/v1/";
 constexpr auto json_format = "?format=json";
 

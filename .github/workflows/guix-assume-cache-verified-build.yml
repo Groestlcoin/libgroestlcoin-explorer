@@ -1,5 +1,5 @@
 ###############################################################################
-#  Copyright (c) 2014-2027 libbitcoin-explorer developers (see COPYING).
+#  Copyright (c) 2014-2027 libgroestlcoin-explorer developers (see COPYING).
 #
 #         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
 #
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       basename:
-        description: "Artifact / binary basename (e.g. bx-linux-x64)."
+        description: "Artifact / binary basename (e.g. gx-linux-x64)."
         required: true
         type: string
 
@@ -78,16 +78,16 @@ on:
           - windows
 
       project:
-        description: "Project name override (default: libbitcoin-explorer)."
+        description: "Project name override (default: libgroestlcoin-explorer)."
         required: false
         type: string
-        default: libbitcoin-explorer
+        default: libgroestlcoin-explorer
 
       program:
         description: "Program name override (used for selector builds)."
         required: false
         type: string
-        default: bx
+        default: gx
 
       deployment-target:
         description: "macOS deployment target (e.g. 13.3)."
@@ -101,15 +101,15 @@ on:
         default: false
 
       ref-explorer:
-        description: "libbitcoin-explorer branch, tag, or commit."
+        description: "libgroestlcoin-explorer branch, tag, or commit."
         required: true
         type: string
       ref-network:
-        description: "libbitcoin-network branch, tag, or commit."
+        description: "libgroestlcoin-network branch, tag, or commit."
         required: true
         type: string
       ref-system:
-        description: "libbitcoin-system branch, tag, or commit."
+        description: "libgroestlcoin-system branch, tag, or commit."
         required: true
         type: string
 
@@ -145,11 +145,11 @@ on:
       project:
         type: string
         required: false
-        default: libbitcoin-explorer
+        default: libgroestlcoin-explorer
       program:
         type: string
         required: false
-        default: bx
+        default: gx
       deployment-target:
         type: string
         required: false
@@ -180,29 +180,29 @@ jobs:
     runs-on: ${{ matrix.builder == 'principle' && inputs.image-principle || inputs.image-cross-verify }}
     timeout-minutes: 360
     steps:
-      - name: Checkout libbitcoin-explorer
+      - name: Checkout libgroestlcoin-explorer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          path: "src/libbitcoin-explorer"
+          path: "src/libgroestlcoin-explorer"
           ref: ${{ inputs.ref-explorer }}
-          repository: ${{ github.repository_owner }}/libbitcoin-explorer
+          repository: ${{ github.repository_owner }}/libgroestlcoin-explorer
 
-      - name: Checkout libbitcoin-network
+      - name: Checkout libgroestlcoin-network
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          path: "src/libbitcoin-network"
+          path: "src/libgroestlcoin-network"
           ref: ${{ inputs.ref-network }}
-          repository: ${{ github.repository_owner }}/libbitcoin-network
+          repository: ${{ github.repository_owner }}/libgroestlcoin-network
 
-      - name: Checkout libbitcoin-system
+      - name: Checkout libgroestlcoin-system
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          path: "src/libbitcoin-system"
+          path: "src/libgroestlcoin-system"
           ref: ${{ inputs.ref-system }}
-          repository: ${{ github.repository_owner }}/libbitcoin-system
+          repository: ${{ github.repository_owner }}/libgroestlcoin-system
 
       - name: Checkout build definition
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -210,7 +210,7 @@ jobs:
           fetch-depth: 1
           path: ".definition"
           ref: ${{ inputs.ref-explorer }}
-          repository: ${{ github.repository_owner }}/libbitcoin-explorer
+          repository: ${{ github.repository_owner }}/libgroestlcoin-explorer
           sparse-checkout: |
             .github/actions
             .github/guix

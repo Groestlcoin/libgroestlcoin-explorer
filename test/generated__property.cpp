@@ -50,7 +50,7 @@ BC_AUTO_TEST_CASE(generated__property__address_decode__round_trips)
 {
     address_decode command;
 
-    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" };
+    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro" };
     command.set_payment_address_argument(payment_address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_payment_address_argument()), serial(payment_address_argument));
 }
@@ -85,7 +85,7 @@ BC_AUTO_TEST_CASE(generated__property__address_to_key__round_trips)
 {
     address_to_key command;
 
-    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" };
+    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro" };
     command.set_payment_address_argument(payment_address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_payment_address_argument()), serial(payment_address_argument));
 }
@@ -94,7 +94,7 @@ BC_AUTO_TEST_CASE(generated__property__address_to_script__round_trips)
 {
     address_to_script command;
 
-    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" };
+    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro" };
     command.set_payment_address_argument(payment_address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_payment_address_argument()), serial(payment_address_argument));
 }
@@ -175,7 +175,7 @@ BC_AUTO_TEST_CASE(generated__property__bech32_decode__round_trips)
 {
     bech32_decode command;
 
-    const system::wallet::witness_address address_argument{ "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" };
+    const system::wallet::witness_address address_argument{ "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5" };
     command.set_address_argument(address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_address_argument()), serial(address_argument));
 }
@@ -586,7 +586,7 @@ BC_AUTO_TEST_CASE(generated__property__ek_address__round_trips)
 {
     ek_address command;
 
-    const system::wallet::ek_token token_argument{ "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ" };
+    const system::wallet::ek_token token_argument{ "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMUBaGCsH" };
     command.set_token_argument(token_argument);
     BC_REQUIRE_EQUAL(serial(command.get_token_argument()), serial(token_argument));
 
@@ -607,7 +607,7 @@ BC_AUTO_TEST_CASE(generated__property__ek_new__round_trips)
 {
     ek_new command;
 
-    const system::wallet::ek_token token_argument{ "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ" };
+    const system::wallet::ek_token token_argument{ "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMUBaGCsH" };
     command.set_token_argument(token_argument);
     BC_REQUIRE_EQUAL(serial(command.get_token_argument()), serial(token_argument));
 
@@ -628,7 +628,7 @@ BC_AUTO_TEST_CASE(generated__property__ek_public__round_trips)
 {
     ek_public command;
 
-    const system::wallet::ek_token token_argument{ "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMU9EPBqJ" };
+    const system::wallet::ek_token token_argument{ "passphrasecpXbDpHuo8F7yuZqR49koDA9uQojPijjjZaxsar7Woo9pfHJbeWF3VMUBaGCsH" };
     command.set_token_argument(token_argument);
     BC_REQUIRE_EQUAL(serial(command.get_token_argument()), serial(token_argument));
 
@@ -653,7 +653,7 @@ BC_AUTO_TEST_CASE(generated__property__ek_public_to_address__round_trips)
     command.set_passphrase_argument(passphrase_argument);
     BC_REQUIRE_EQUAL(serial(command.get_passphrase_argument()), serial(passphrase_argument));
 
-    const system::wallet::ek_public ek_public_key_argument{ "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD" };
+    const system::wallet::ek_public ek_public_key_argument{ "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwVQ51WE" };
     command.set_ek_public_key_argument(ek_public_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_ek_public_key_argument()), serial(ek_public_key_argument));
 }
@@ -666,7 +666,7 @@ BC_AUTO_TEST_CASE(generated__property__ek_public_to_ec__round_trips)
     command.set_passphrase_argument(passphrase_argument);
     BC_REQUIRE_EQUAL(serial(command.get_passphrase_argument()), serial(passphrase_argument));
 
-    const system::wallet::ek_public ek_public_key_argument{ "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD" };
+    const system::wallet::ek_public ek_public_key_argument{ "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwVQ51WE" };
     command.set_ek_public_key_argument(ek_public_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_ek_public_key_argument()), serial(ek_public_key_argument));
 }
@@ -679,7 +679,7 @@ BC_AUTO_TEST_CASE(generated__property__ek_to_address__round_trips)
     command.set_passphrase_argument(passphrase_argument);
     BC_REQUIRE_EQUAL(serial(command.get_passphrase_argument()), serial(passphrase_argument));
 
-    const system::wallet::ek_private ek_private_key_argument{ "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg" };
+    const system::wallet::ek_private ek_private_key_argument{ "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2NhaqLjk" };
     command.set_ek_private_key_argument(ek_private_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_ek_private_key_argument()), serial(ek_private_key_argument));
 }
@@ -692,7 +692,7 @@ BC_AUTO_TEST_CASE(generated__property__ek_to_ec__round_trips)
     command.set_passphrase_argument(passphrase_argument);
     BC_REQUIRE_EQUAL(serial(command.get_passphrase_argument()), serial(passphrase_argument));
 
-    const system::wallet::ek_private ek_private_key_argument{ "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg" };
+    const system::wallet::ek_private ek_private_key_argument{ "6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2NhaqLjk" };
     command.set_ek_private_key_argument(ek_private_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_ek_private_key_argument()), serial(ek_private_key_argument));
 }
@@ -1614,7 +1614,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_convert__round_trips)
 {
     hd_convert command;
 
-    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1635,7 +1635,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_derive__round_trips)
 {
     hd_derive command;
 
-    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1673,7 +1673,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_private__round_trips)
 {
     hd_private command;
 
-    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1698,7 +1698,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_public__round_trips)
 {
     hd_public command;
 
-    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1723,7 +1723,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_to_account__round_trips)
 {
     hd_to_account command;
 
-    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1752,7 +1752,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_to_ec__round_trips)
 {
     hd_to_ec command;
 
-    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1769,7 +1769,7 @@ BC_AUTO_TEST_CASE(generated__property__hd_to_public__round_trips)
 {
     hd_to_public command;
 
-    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi" };
+    const explorer::config::hd_key hd_key_argument{ "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH" };
     command.set_hd_key_argument(hd_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_hd_key_argument()), serial(hd_key_argument));
 
@@ -1910,7 +1910,7 @@ BC_AUTO_TEST_CASE(generated__property__match_address__round_trips)
     command.set_client_filter_argument(client_filter_argument);
     BC_REQUIRE_EQUAL(serial(command.get_client_filter_argument()), serial(client_filter_argument));
 
-    const system::wallet::payment_address address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" };
+    const system::wallet::payment_address address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro" };
     command.set_address_argument(address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_address_argument()), serial(address_argument));
 }
@@ -1936,7 +1936,7 @@ BC_AUTO_TEST_CASE(generated__property__message_sign__round_trips)
 {
     message_sign command;
 
-    const system::wallet::ec_private wif_argument{ "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp" };
+    const system::wallet::ec_private wif_argument{ "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMiqu8nSc" };
     command.set_wif_argument(wif_argument);
     BC_REQUIRE_EQUAL(serial(command.get_wif_argument()), serial(wif_argument));
 
@@ -1949,7 +1949,7 @@ BC_AUTO_TEST_CASE(generated__property__message_validate__round_trips)
 {
     message_validate command;
 
-    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" };
+    const system::wallet::payment_address payment_address_argument{ "1A1zP1eP5QGefi2DMPTfTL5SLmv7Djgrro" };
     command.set_payment_address_argument(payment_address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_payment_address_argument()), serial(payment_address_argument));
 
@@ -2009,11 +2009,11 @@ BC_AUTO_TEST_CASE(generated__property__noise_cert__round_trips)
 {
     noise_cert command;
 
-    const system::config::base58check server_public_key_argument{ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi" };
+    const system::config::base58check server_public_key_argument{ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX" };
     command.set_server_public_key_argument(server_public_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_server_public_key_argument()), serial(server_public_key_argument));
 
-    const system::config::base58check authority_private_key_argument{ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi" };
+    const system::config::base58check authority_private_key_argument{ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX" };
     command.set_authority_private_key_argument(authority_private_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_authority_private_key_argument()), serial(authority_private_key_argument));
 
@@ -2043,7 +2043,7 @@ BC_AUTO_TEST_CASE(generated__property__noise_public__round_trips)
 {
     noise_public command;
 
-    const system::config::base58check private_key_argument{ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi" };
+    const system::config::base58check private_key_argument{ "zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX" };
     command.set_private_key_argument(private_key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_private_key_argument()), serial(private_key_argument));
 }
@@ -2394,7 +2394,7 @@ BC_AUTO_TEST_CASE(generated__property__sp_address_decode__round_trips)
 {
     sp_address_decode command;
 
-    const system::wallet::silent_address address_argument{ "sp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xc9pkqwv" };
+    const system::wallet::silent_address address_argument{ "grssp1qqgste7k9hx0qftg6qmwlkqtwuy6cycyavzmzj85c6qdfhjdpdjtdgqjuexzk6murw56suy3e0rd2cgqvycxttddwsvgxe2usfpxumr70xcyzlle9" };
     command.set_address_argument(address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_address_argument()), serial(address_argument));
 }
@@ -2433,7 +2433,7 @@ BC_AUTO_TEST_CASE(generated__property__sp_key_decode__round_trips)
 {
     sp_key_decode command;
 
-    const system::wallet::silent_key key_argument{ "spscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnekj2vrpm" };
+    const system::wallet::silent_key key_argument{ "grsspscan1qpa55up5q9zn30790dw2pr7dpx0wn2ef9su2vcgn9jje5mwgvrukqyhxfs4kklqm4x58pywtcm2kzqrpxpj6mtt5rzpk2hyzgfhxclnek7jvcaq" };
     command.set_key_argument(key_argument);
     BC_REQUIRE_EQUAL(serial(command.get_key_argument()), serial(key_argument));
 
@@ -2732,7 +2732,7 @@ BC_AUTO_TEST_CASE(generated__property__uri_decode__round_trips)
 {
     uri_decode command;
 
-    const system::wallet::bitcoin_uri uri_argument{ "bitcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L" };
+    const system::wallet::bitcoin_uri uri_argument{ "groestlcoin:1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4" };
     command.set_uri_argument(uri_argument);
     BC_REQUIRE_EQUAL(serial(command.get_uri_argument()), serial(uri_argument));
 }
@@ -2741,7 +2741,7 @@ BC_AUTO_TEST_CASE(generated__property__uri_encode__round_trips)
 {
     uri_encode command;
 
-    const system::wallet::address address_argument{ "1NS17iag9jJgTHD1VXjvLCEnZuQ3rJED9L" };
+    const system::wallet::address address_argument{ "1NS17iag9jJgTHD1VXjvLCEnZuQ3or71d4" };
     command.set_address_argument(address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_address_argument()), serial(address_argument));
 
@@ -2813,7 +2813,7 @@ BC_AUTO_TEST_CASE(generated__property__wif_to_ec__round_trips)
 {
     wif_to_ec command;
 
-    const system::wallet::ec_private wif_argument{ "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp" };
+    const system::wallet::ec_private wif_argument{ "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMiqu8nSc" };
     command.set_wif_argument(wif_argument);
     BC_REQUIRE_EQUAL(serial(command.get_wif_argument()), serial(wif_argument));
 }
@@ -2822,7 +2822,7 @@ BC_AUTO_TEST_CASE(generated__property__wif_to_public__round_trips)
 {
     wif_to_public command;
 
-    const system::wallet::ec_private wif_argument{ "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMivMMrQp" };
+    const system::wallet::ec_private wif_argument{ "KynK1v6fGwt2deK5axWUi4dStZzyuhrMbsYwk52kXM5LMiqu8nSc" };
     command.set_wif_argument(wif_argument);
     BC_REQUIRE_EQUAL(serial(command.get_wif_argument()), serial(wif_argument));
 }
@@ -2857,7 +2857,7 @@ BC_AUTO_TEST_CASE(generated__property__witness_to_key__round_trips)
 {
     witness_to_key command;
 
-    const system::wallet::witness_address witness_address_argument{ "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" };
+    const system::wallet::witness_address witness_address_argument{ "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5" };
     command.set_witness_address_argument(witness_address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_witness_address_argument()), serial(witness_address_argument));
 }
@@ -2866,7 +2866,7 @@ BC_AUTO_TEST_CASE(generated__property__witness_to_script__round_trips)
 {
     witness_to_script command;
 
-    const system::wallet::witness_address witness_address_argument{ "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4" };
+    const system::wallet::witness_address witness_address_argument{ "grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5" };
     command.set_witness_address_argument(witness_address_argument);
     BC_REQUIRE_EQUAL(serial(command.get_witness_address_argument()), serial(witness_address_argument));
 }

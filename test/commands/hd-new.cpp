@@ -31,7 +31,7 @@ BC_AUTO_TEST_CASE(hd_new__invoke__vector_1_master__okay_output)
     command.set_version_option(76066276);
     command.set_entropy_argument({ "000102030405060708090a0b0c0d0e0f" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi\n");
+    BX_REQUIRE_OUTPUT("xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH\n");
 }
 
 // github.com/bitcoin/bips/blob/master/bip-0032.mediawiki#test-vector-2
@@ -41,7 +41,7 @@ BC_AUTO_TEST_CASE(hd_new__invoke__vector_2_master__okay_output)
     command.set_version_option(76066276);
     command.set_entropy_argument({ "fffcf9f6f3f0edeae7e4e1dedbd8d5d2cfccc9c6c3c0bdbab7b4b1aeaba8a5a29f9c999693908d8a8784817e7b7875726f6c696663605d5a5754514e4b484542" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("xprv9s21ZrQH143K31xYSDQpPDxsXRTUcvj2iNHm5NUtrGiGG5e2DtALGdso3pGz6ssrdK4PFmM8NSpSBHNqPqm55Qn3LqFtT2emdEXVYsCzC2U\n");
+    BX_REQUIRE_OUTPUT("xprv9s21ZrQH143K31xYSDQpPDxsXRTUcvj2iNHm5NUtrGiGG5e2DtALGdso3pGz6ssrdK4PFmM8NSpSBHNqPqm55Qn3LqFtT2emdEXVYuQwb61\n");
 }
 
 BC_AUTO_TEST_CASE(hd_new__invoke__128_bit_entropy_mainnet__okay_output)
@@ -50,7 +50,7 @@ BC_AUTO_TEST_CASE(hd_new__invoke__128_bit_entropy_mainnet__okay_output)
     command.set_version_option(76066276);
     command.set_entropy_argument({ "baadf00dbaadf00dbaadf00dbaadf00d" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("xprv9s21ZrQH143K3bJ7oEuyFtvSpSHmdsmfiPcDXX2RpArAvnuBwcUo8KbeNXLvdbBPgjeFdEpQCAuxLaAP3bJRiiTdw1Kx4chf9zSGp95KBBR\n");
+    BX_REQUIRE_OUTPUT("xprv9s21ZrQH143K3bJ7oEuyFtvSpSHmdsmfiPcDXX2RpArAvnuBwcUo8KbeNXLvdbBPgjeFdEpQCAuxLaAP3bJRiiTdw1Kx4chf9zSGp9KCrje\n");
 }
 
 BC_AUTO_TEST_CASE(hd_new__invoke__128_bit_entropy_testnet__okay_output)
@@ -59,7 +59,7 @@ BC_AUTO_TEST_CASE(hd_new__invoke__128_bit_entropy_testnet__okay_output)
     command.set_version_option(70615956);
     command.set_entropy_argument({ "baadf00dbaadf00dbaadf00dbaadf00d" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("tprv8ZgxMBicQKsPeQXeTomURYYS8ZhysPog3wXLPwStJ9LeiPeGvypYe4y6HhWadxZi4BB2dLSAMXVkoRi8AoeNXmjETeYFiyRi56BhFnkm9uh\n");
+    BX_REQUIRE_OUTPUT("tprv8ZgxMBicQKsPeQXeTomURYYS8ZhysPog3wXLPwStJ9LeiPeGvypYe4y6HhWadxZi4BB2dLSAMXVkoRi8AoeNXmjETeYFiyRi56BhFptBJqX\n");
 }
 
 BC_AUTO_TEST_CASE(hd_new__invoke__64_bit_entropy_mainnet__failure_error)

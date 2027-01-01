@@ -29,37 +29,37 @@ BC_AUTO_TEST_SUITE(ek_public_to_address__invoke)
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__vector_6_uncompressed_multiplied__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
-    command.set_ek_public_key_argument({ "cfrm38V8aXBn7JWA1ESmFMUn6erxeBGZGAxJPY4e36S9QWkzZKtaVqLNMgnifETYw7BPwWC9aPD" });
+    command.set_ek_public_key_argument({ "cfrm38V8EkqyL3B648gvrwBJddgDRuqdGHkzafJ4NLv3J4aaksQG5hioVMN3Rdj8yGJbZ3a8Qm3" });
     command.set_passphrase_argument({ "MOLON LABE" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1Jscj8ALrYu2y9TD8NrpvDBugPedmbj4Yh\n");
+    BX_REQUIRE_OUTPUT("1NsXMpBH1ujuU4YPEzLWKMYP2rxbbShnXQ\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__vector_7_uncompressed_multiplied__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
-    command.set_ek_public_key_argument({ "cfrm38V8G4qq2ywYEFfWLD5Cc6msj9UwsG2Mj4Z6QdGJAFQpdatZLavkgRd1i4iBMdRngDqDs51" });
+    command.set_ek_public_key_argument({ "cfrm38V8A4CP6XWuFdryFetUwwRtXQLvMZ7RJXh8bGrApigSScQB9ApvB5Uu2XUWcnWBp4287Pg" });
     command.set_passphrase_argument("ΜΟΛΩΝ ΛΑΒΕ");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1Lurmih3KruL4xDB5FmHof38yawNtP9oGf\n");
+    BX_REQUIRE_OUTPUT("1N5MiKZum4ymWy29XrKwwepmQD3Z4tKT3o\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__vector_8_uncompressed_multiplied__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
-    command.set_ek_public_key_argument({ "cfrm38V5Nm1mn7GxPBAGTXawqXRwE1EbR19GqsvJ9JmF5VKLqi8nETmULpELkQvExCGkTNCH2An" });
+    command.set_ek_public_key_argument({ "cfrm38V5XuVoShWjdcv3Kw3HmA5cHx1EaVmx1upBPtJvVc3Xve6VbixS3YVkKZDi9VXXNWxztT1" });
     command.set_passphrase_argument("libbitcoin test");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1NQgLnFz1ZzF6KkCJ4SM3xz3Jy1q2hEEax\n");
+    BX_REQUIRE_OUTPUT("1NQgLnFz1ZzF6KkCJ4SM3xz3Jy1q5zUDCB\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__vector_9_uncompressed_multiplied__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
-    command.set_ek_public_key_argument({ "cfrm38V5ec4E5RKwBu46Jf5zfaE54nuB1NWHpHSpgX4GQqfzx7fvqm43mBHvr89pPgykDHts9VC" });
+    command.set_ek_public_key_argument({ "cfrm38V5YGkdD5xpHz4aCvQc5Sn6EXrdun7zQfPsVCy1x8PzQL8ru2X6KheuLNJB3b2jainAqQq" });
     command.set_passphrase_argument("Libbitcoin BIP38 Test Vector");
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1NjjvGqXDrx1DvrhjYJxzrpyopk1ygHTSJ\n");
+    BX_REQUIRE_OUTPUT("1NjjvGqXDrx1DvrhjYJxzrpyopk1yS3prU\n");
 }
 
 // Wiki Examples
@@ -68,34 +68,34 @@ BC_AUTO_TEST_CASE(ek_public_to_address__invoke__example_1_lot_sequence__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
     command.set_passphrase_argument({ "my passphrase" });
-    command.set_ek_public_key_argument({ "cfrm38VXASNzNjsak8pLc3ZtyPnBNDxAAbB18KMMCSjf8ZhW3FVTeuw2r9J3tyAUNyhfM7VMZuP" });
+    command.set_ek_public_key_argument({ "cfrm38VXPqGK1s5X3iSAwgBYh2MHJ8xZsEgG15scQgFNZEm7hgL5FKp6Su3XTgfjk7wAzntwFWP" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1LoMVBxYZuzZZfTckU3JRccwFCMJYP3WRg\n");
+    BX_REQUIRE_OUTPUT("1LoMVBxYZuzZZfTckU3JRccwFCMJWgwDgm\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__example_2__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
     command.set_passphrase_argument({ "my passphrase" });
-    command.set_ek_public_key_argument({ "cfrm38VUVm4ZGXku7wWGiLfAJNoeDHConFb9CugfTnR1SQC1jf3uwyKULmCMk4SUhsXasMyPcA9" });
+    command.set_ek_public_key_argument({ "cfrm38VUcaX3uzJXFtCBEzpHytzbvLkjJVhi7KEF63ZhJbSBvdbiN1WwGQM8sMk8pjqzk9KKB5r" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1DeDt7odeJqJvquJ6obEZfH1hfJHMvnURa\n");
+    BX_REQUIRE_OUTPUT("1DeDt7odeJqJvquJ6obEZfH1hfJHPNqAFs\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__example_3_piped_commands__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
     command.set_passphrase_argument({ "my passphrase" });
-    command.set_ek_public_key_argument({ "cfrm38VURwDvZXxV2AfWnHe6GwDxSG4FkrK4en7VdaxLPMxMnU8BaLneNVAwf19TAkbmAptNNaH" });
+    command.set_ek_public_key_argument({ "cfrm38VUPivSH7r2TZorsGRLLFRxXMmimXBDF5XYeZH5VeGmkhby5YiTNa1ixvpHDR59WMmwRL8" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1DS3aqzg5w8bMsyzyutxcrhKoLZGjPnC13\n");
+    BX_REQUIRE_OUTPUT("1DS3aqzg5w8bMsyzyutxcrhKoLZGiqdWKw\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__example_4_incorrect_passphrase__failure_error)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
     command.set_passphrase_argument("i forgot");
-    command.set_ek_public_key_argument({ "cfrm38VURwDvZXxV2AfWnHe6GwDxSG4FkrK4en7VdaxLPMxMnU8BaLneNVAwf19TAkbmAptNNaH" });
+    command.set_ek_public_key_argument({ "cfrm38VUPivSH7r2TZorsGRLLFRxXMmimXBDF5XYeZH5VeGmkhby5YiTNa1ixvpHDR59WMmwRL8" });
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_EK_PUBLIC_TO_ADDRESS_INVALID_PASSPHRASE "\n");
 }
@@ -104,27 +104,27 @@ BC_AUTO_TEST_CASE(ek_public_to_address__invoke__example_5_uncompressed__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
     command.set_passphrase_argument({ "my passphrase" });
-    command.set_ek_public_key_argument({ "cfrm38V5FtqpFoBNE9wpKjp5Fe97tM7YX6brNPCjpb9uLiqENKfeHHUKLd2VrvQhuHVUwgNVaSt" });
+    command.set_ek_public_key_argument({ "cfrm38V5PKsMD6PJsNZeEFqogEHhecB99Kt8df1b3hkMjbfMUzDzkGqsEhUFQbRTEejmNFndPPc" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("1MydksvfdWNXM1KnVTS8A78M4b78aJcL1W\n");
+    BX_REQUIRE_OUTPUT("1MydksvfdWNXM1KnVTS8A78M4b78bsz3wV\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__example_6_testnet__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
     command.set_passphrase_argument({ "my passphrase" });
-    command.set_ek_public_key_argument({ "cfrm2zc7BCp4KwhEE6HzSSxVhUyj2ky8bzvSLEqmAPcakQXb49uFQ87UEg8EhbuwA33t8db2fYW" });
+    command.set_ek_public_key_argument({ "cfrm2zc7Azw8wtfLParFgQA5JeuR165bKwy2yYjU9fFoVLFT95Fvp1mrzyT1iZkJ7y54fqcZLH3" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("mtABBAtcTLGZhxNupNZcPaVLZetzHVWgAp\n");
+    BX_REQUIRE_OUTPUT("mtABBAtcTLGZhxNupNZcPaVLZetzHcVqJp\n");
 }
 
 BC_AUTO_TEST_CASE(ek_public_to_address__invoke__example_7_testnet_uncompressed__okay)
 {
     BX_DECLARE_COMMAND(ek_public_to_address);
     command.set_passphrase_argument({ "my passphrase" });
-    command.set_ek_public_key_argument({ "cfrm2zbi4iuQJ7cY69uJZsxhYLk4wLY7UWQiZ1wH5b3pEnzczSH3GHY3hAyV5AiWmU7mpk2Bqqc" });
+    command.set_ek_public_key_argument({ "cfrm2zbi5pkD8W5togJSGjDemRwEzg5UwFvQcXgKGkdzxzUnkgejjjottUUGQdfeYnzzd5bUJfC" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("n2Vb3w1eSXon87oQD2QVz2LfvahqVhBXKV\n");
+    BX_REQUIRE_OUTPUT("n2Vb3w1eSXon87oQD2QVz2LfvahqT7WoAU\n");
 }
 
 BC_AUTO_TEST_SUITE_END()

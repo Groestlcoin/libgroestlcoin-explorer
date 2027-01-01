@@ -22,7 +22,7 @@ using namespace bc;
 using namespace bc::explorer::config;
 using namespace bc::system;
 
-#define HD_KEY_MAINNET "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi"
+#define HD_KEY_MAINNET "xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBsoWepH"
 
 BC_AUTO_TEST_SUITE(config)
 BC_AUTO_TEST_SUITE(config__hd_key)

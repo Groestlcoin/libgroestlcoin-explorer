@@ -29,7 +29,7 @@ BC_AUTO_TEST_CASE(noise_new__invoke__sri_secret__okay_output)
     BX_DECLARE_COMMAND(noise_new);
     command.set_entropy_argument({ "8327a919dfa7772950ea6e15f035d0cc2eaf21a3a33bc2f595c1dec1cca31a9b" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi\n");
+    BX_REQUIRE_OUTPUT("zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX\n");
 }
 
 BC_AUTO_TEST_CASE(noise_new__invoke__long_entropy__first_256_bits)
@@ -37,7 +37,7 @@ BC_AUTO_TEST_CASE(noise_new__invoke__long_entropy__first_256_bits)
     BX_DECLARE_COMMAND(noise_new);
     command.set_entropy_argument({ "8327a919dfa7772950ea6e15f035d0cc2eaf21a3a33bc2f595c1dec1cca31a9bbaadf00d" });
     BX_REQUIRE_OKAY(command.invoke(output, error));
-    BX_REQUIRE_OUTPUT("zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLjwnFLi\n");
+    BX_REQUIRE_OUTPUT("zmBEmPhqo3A92FkiLVvyCz6htc3e53ph3ZbD4ASqGaLhqV8VX\n");
 }
 
 BC_AUTO_TEST_CASE(noise_new__invoke__short_entropy__failure_error)

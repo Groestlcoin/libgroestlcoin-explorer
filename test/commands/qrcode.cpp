@@ -47,7 +47,7 @@ BC_AUTO_TEST_CASE(qrcode__invoke__pixels_0__failure_error)
 
     // This module size will create an empty image.
     command.set_pixels_option(0);
-    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxWiaKgg");
+    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxY2EZJA");
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_QRCODE_MINIMUM_SIZE "\n");
 }
@@ -58,7 +58,7 @@ BC_AUTO_TEST_CASE(qrcode__invoke__invalid_pixels__failure_error)
 
     // This module size will create an oversized image.
     command.set_pixels_option(max_uint16);
-    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxWiaKgg");
+    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxY2EZJA");
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_QRCODE_MAXIMUM_SIZE "\n");
 }
@@ -80,7 +80,7 @@ BC_AUTO_TEST_CASE(qrcode__invoke__invalid_margin__failure_error)
 
     // This margin size will create an oversized image.
     command.set_margin_option(max_uint16);
-    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxWiaKgg");
+    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxY2EZJA");
     command.set_pixels_option(8);
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_QRCODE_MAXIMUM_SIZE "\n");
@@ -92,7 +92,7 @@ BC_AUTO_TEST_CASE(qrcode__invoke__invalid_version__failure_error)
 
     // Tha maximum version is 40, so this addition does not overflow.
     command.set_version_option(wallet::qr_code::maximum_version + 1u);
-    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxWiaKgg");
+    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxY2EZJA");
     command.set_pixels_option(8);
     BX_REQUIRE_FAILURE(command.invoke(output, error));
     BX_REQUIRE_ERROR(BX_QRCODE_MAXIMUM_VERSION "\n");
@@ -105,7 +105,7 @@ BC_AUTO_TEST_CASE(qrcode__invoke__non_default_values__success_expected_size)
     command.set_margin_option(4);
     command.set_pixels_option(4);
     command.set_version_option(4);
-    command.set_text_argument("shitcoin:12u8rC4Pxih4m59eApanRDodXcPxWiaKgg");
+    command.set_text_argument("shitcoin:12u8rC4Pxih4m59eApanRDodXcPxY2EZJA");
     BX_REQUIRE_OKAY(command.invoke(output, error));
 
     system::read::bytes::istream reader(output);
@@ -130,45 +130,45 @@ BC_AUTO_TEST_CASE(qrcode__invoke__minimal_size__success_expected)
         0xa2, 0x00, 0x00, 0x00,
         0x9a, 0x49, 0x44, 0x41,
         0x54, 0x78, 0x9c, 0x63,
-        0x60, 0xdc, 0xcc, 0xc3,
-        0xce, 0x50, 0x7b, 0xc4,
-        0xf7, 0x3b, 0x83, 0xab,
-        0x60, 0xad, 0x38, 0x83,
-        0x6b, 0xc7, 0x59, 0x20,
-        0x71, 0xf7, 0xae, 0x38,
-        0x43, 0xed, 0xee, 0xde,
+        0x60, 0xbc, 0xd0, 0xc2,
+        0xce, 0x50, 0x1b, 0x61,
+        0xfb, 0x9d, 0xc1, 0xf5,
+        0xd3, 0x57, 0x71, 0x06,
+        0x57, 0x91, 0xbd, 0x40,
+        0x62, 0x5f, 0xa8, 0x38,
+        0x43, 0xad, 0xfa, 0xdf,
         0xef, 0x0c, 0x8c, 0xa1,
         0x21, 0xec, 0x0c, 0xff,
-        0x05, 0xed, 0xff, 0x33,
-        0x08, 0xf8, 0x54, 0xde,
-        0x67, 0x38, 0xee, 0x73,
-        0x70, 0x3a, 0x83, 0xe4,
-        0xee, 0xcb, 0xe1, 0x0c,
-        0x8f, 0xdf, 0x9b, 0xff,
-        0x67, 0xb0, 0x2c, 0x57,
-        0x59, 0xce, 0xf0, 0x3c,
-        0xd9, 0x64, 0x3b, 0x43,
-        0xcb, 0xd1, 0x99, 0xe9,
-        0x0c, 0xc9, 0x81, 0x7c,
-        0xe9, 0x0c, 0x29, 0x67,
-        0x4b, 0xaf, 0x33, 0xec,
-        0x5e, 0x2b, 0xba, 0x9d,
-        0x21, 0xa1, 0xfa, 0x9a,
-        0x39, 0xc3, 0xfc, 0xf5,
-        0xeb, 0xec, 0x19, 0x2a,
-        0xae, 0x19, 0x98, 0x33,
-        0xfc, 0x4f, 0x0a, 0x2f,
-        0x67, 0x60, 0x64, 0x3d,
-        0x1a, 0xce, 0x50, 0x6b,
-        0xb0, 0x3d, 0x9d, 0xc1,
-        0xd5, 0xb7, 0x00, 0x68,
-        0xd1, 0x59, 0x39, 0x75,
-        0x06, 0x57, 0xeb, 0x6d,
-        0x40, 0x31, 0xbf, 0xbe,
-        0xf7, 0x0c, 0x8c, 0x65,
-        0x8a, 0xcb, 0x01, 0x45,
-        0x5a, 0x35, 0x29, 0x00,
-        0x41, 0xaf, 0x05, 0x00,
+        0x7b, 0xfd, 0xff, 0x33,
+        0xb0, 0xe8, 0x7f, 0x5a,
+        0xcf, 0x30, 0xf9, 0xc2,
+        0x86, 0x70, 0x06, 0x9e,
+        0x88, 0xbb, 0xf9, 0x0c,
+        0xff, 0x3f, 0xb9, 0xd9,
+        0x33, 0x7c, 0x14, 0x59,
+        0x35, 0x9f, 0xe1, 0xd8,
+        0xbf, 0xa3, 0xe5, 0x0c,
+        0x82, 0xed, 0xe2, 0xf1,
+        0x0c, 0xc9, 0x39, 0xf5,
+        0xcb, 0x19, 0x0c, 0xf2,
+        0x7f, 0xbf, 0x67, 0x10,
+        0x37, 0x7c, 0x52, 0xce,
+        0xe0, 0x72, 0x23, 0x82,
+        0x9f, 0xc1, 0xe9, 0xf3,
+        0xfd, 0xff, 0x0c, 0x05,
+        0x22, 0x06, 0xfc, 0x0c,
+        0xff, 0xeb, 0xd4, 0xcd,
+        0x19, 0x18, 0xd5, 0x8e,
+        0xe6, 0x33, 0xd4, 0xbe,
+        0x71, 0xd7, 0x67, 0x70,
+        0xe5, 0x17, 0x30, 0x67,
+        0x70, 0x35, 0x04, 0x9a,
+        0xec, 0x1a, 0x19, 0x01,
+        0x14, 0x2b, 0x8a, 0xd7,
+        0x67, 0x60, 0x34, 0xe1,
+        0x9f, 0x0f, 0x00, 0x79,
+        0x6e, 0x33, 0xdb, 0x61,
+        0x3d, 0x2e, 0xc3, 0x00,
         0x00, 0x00, 0x00, 0x49,
         0x45, 0x4e, 0x44, 0xae,
         0x42, 0x60, 0x82
@@ -177,7 +177,7 @@ BC_AUTO_TEST_CASE(qrcode__invoke__minimal_size__success_expected)
     command.set_margin_option(0);
     command.set_pixels_option(1);
     command.set_version_option(0);
-    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxWiaKgg");
+    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxY2EZJA");
     BX_REQUIRE_OKAY(command.invoke(output, error));
 
     system::read::bytes::istream reader(output);
@@ -192,12 +192,12 @@ BC_AUTO_TEST_CASE(qrcode__invoke__whitespace__trimmed)
     command.set_margin_option(0);
     command.set_pixels_option(1);
     command.set_version_option(0);
-    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxWiaKgg");
+    command.set_text_argument("12u8rC4Pxih4m59eApanRDodXcPxY2EZJA");
     BX_REQUIRE_OKAY(command.invoke(output, error));
 
     std::stringstream trimmed;
     std::stringstream trimmed_error;
-    command.set_text_argument(" 12u8rC4Pxih4m59eApanRDodXcPxWiaKgg\n");
+    command.set_text_argument(" 12u8rC4Pxih4m59eApanRDodXcPxY2EZJA\n");
     BX_REQUIRE_OKAY(command.invoke(trimmed, trimmed_error));
     BC_REQUIRE_EQUAL(encode_base16(to_chunk(trimmed.str())), encode_base16(to_chunk(output.str())));
 }
@@ -207,12 +207,12 @@ BC_AUTO_TEST_CASE(qrcode__invoke__witness_address__upper_case_encoding)
     BX_DECLARE_COMMAND(qrcode);
     command.set_margin_option(0);
     command.set_pixels_option(1);
-    command.set_text_argument("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4");
+    command.set_text_argument("grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5");
     BX_REQUIRE_OKAY(command.invoke(output, error));
 
     std::stringstream upper;
     std::stringstream upper_error;
-    command.set_text_argument("BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4");
+    command.set_text_argument("GRS1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7K3K4SJ5");
     BX_REQUIRE_OKAY(command.invoke(upper, upper_error));
     BC_REQUIRE_EQUAL(encode_base16(to_chunk(upper.str())), encode_base16(to_chunk(output.str())));
 }
@@ -222,7 +222,7 @@ BC_AUTO_TEST_CASE(qrcode__invoke__witness_address__smaller_than_text)
     BX_DECLARE_COMMAND(qrcode);
     command.set_margin_option(0);
     command.set_pixels_option(1);
-    command.set_text_argument("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4");
+    command.set_text_argument("grs1qw508d6qejxtdg4y5r3zarvary0c5xw7k3k4sj5");
     BX_REQUIRE_OKAY(command.invoke(output, error));
     system::read::bytes::istream witness_reader(output);
     const auto witness = scanlines(witness_reader.read_bytes()).size();

@@ -1,8 +1,8 @@
 """
-bx fetch commands against the native interface of a mainnet bs.
+gx fetch commands against the native interface of a mainnet gs.
 
 Run with:
-    pytest test_fetch.py --bx=<path> --bx-server-url=http://localhost:8180
+    pytest test_fetch.py --gx=<path> --gx-server-url=http://localhost:8180
 """
 
 from __future__ import annotations
@@ -31,22 +31,22 @@ BLOCKS = [
 @pytest.fixture(scope="module")
 def configuration(server_url, tmp_path_factory):
     """Commands that read their argument from stdin take the url from here."""
-    path = tmp_path_factory.mktemp("bx") / "bx.cfg"
+    path = tmp_path_factory.mktemp("gx") / "gx.cfg"
     path.write_text(f"[server]\nurl = {server_url}\n")
     return str(path)
 
 
-def test_fetch_height(bx, server_url):
-    assert int(bx.call("fetch-height", server_url)) >= BLOCKS[-1][0]
+def test_fetch_height(gx, server_url):
+    assert int(gx.call("fetch-height", server_url)) >= BLOCKS[-1][0]
 
 
 @pytest.mark.parametrize("height, block, tx, values", BLOCKS,
     ids=[str(block[0]) for block in BLOCKS])
-def test_fetch_block_height_and_tx(bx, configuration, height, block, tx,
+def test_fetch_block_height_and_tx(gx, configuration, height, block, tx,
     values):
-    assert bx.pipe(block, ["fetch-block-height", "-c", configuration]) == \
+    assert gx.pipe(block, ["fetch-block-height", "-c", configuration]) == \
         str(height)
 
-    fetched = json.loads(bx.pipe(tx, ["fetch-tx", "-c", configuration]))
+    fetched = json.loads(gx.pipe(tx, ["fetch-tx", "-c", configuration]))
     assert fetched["hash"] == tx
     assert [output["value"] for output in fetched["outputs"]] == values

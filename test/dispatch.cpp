@@ -28,7 +28,7 @@ BC_AUTO_TEST_SUITE(dispatch_tests)
 BC_AUTO_TEST_CASE(dispatch__dispatch__process_only__okay_usage)
 {
     std::stringstream input, output, error;
-    const char* argv[]{ "bx" };
+    const char* argv[]{ "gx" };
     BC_REQUIRE_EQUAL(dispatch(1, argv, input, output, error), console_result::okay);
     BC_REQUIRE_NE(output.str().find("address-decode"), std::string::npos);
 }
@@ -36,7 +36,7 @@ BC_AUTO_TEST_CASE(dispatch__dispatch__process_only__okay_usage)
 BC_AUTO_TEST_CASE(dispatch__dispatch__unknown_command__failure_error)
 {
     std::stringstream input, output, error;
-    const char* argv[]{ "bx", "baadf00d" };
+    const char* argv[]{ "gx", "baadf00d" };
     BC_REQUIRE_EQUAL(dispatch(2, argv, input, output, error), console_result::failure);
     BC_REQUIRE_NE(error.str().find("baadf00d"), std::string::npos);
 }

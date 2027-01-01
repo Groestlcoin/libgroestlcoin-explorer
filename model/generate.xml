@@ -6,7 +6,7 @@
   <help>
     <!-- TODO: generate part of help output from shorthand. -->
     <shorthand name="BTC" description="Bitcoin Denomination" />
-    <shorthand name="BX" description="Bitcoin Explorer" />
+    <shorthand name="GX" description="Groestlcoin Explorer" />
     <shorthand name="CERT" description="Curve ZMQ Certificate" />
     <shorthand name="EC" description="Elliptic Curve" />
     <shorthand name="EK" description="Encrypted Key" />
@@ -99,15 +99,15 @@
     <string name="BX_PRINTER_OPTION_TABLE_HEADER" value="Options (named):" />
     <string name="BX_PRINTER_ARGUMENT_TABLE_HEADER" value="Arguments (positional):" />
     <string name="BX_PRINTER_VALUE_TEXT" value="VALUE" />
-    <string name="BX_COMMAND_USAGE" value="Usage: bx COMMAND [--help]" />
-    <string name="BX_COMMANDS_HEADER" value="Info: The bx commands are:" />
-    <string name="BX_COMMANDS_HOME_PAGE" value="Bitcoin Explorer home page:" />
+    <string name="BX_COMMAND_USAGE" value="Usage: gx COMMAND [--help]" />
+    <string name="BX_COMMANDS_HEADER" value="Info: The gx commands are:" />
+    <string name="BX_COMMANDS_HOME_PAGE" value="Groestlcoin Explorer home page:" />
     <string name="BX_CONNECTION_FAILURE" value="Could not connect to server: {}" />
     <string name="BX_SERVER_QUERY_FAILED" value="Server query failed: {}." />
     <string name="BX_SERVER_SUBSCRIBE_FAILED" value="Server subscription failed: {}." />
     <string name="BX_SERVER_NOT_CONFIGURED" value="no server is configured" />
     <string name="BX_DEPRECATED_COMMAND" value="The '{}' command has been replaced by '{}'."/>
-    <string name="BX_INVALID_COMMAND" value="'{}' is not a bx command. Enter 'bx help' for a list of commands." />
+    <string name="BX_INVALID_COMMAND" value="'{}' is not a gx command. Enter 'gx help' for a list of commands." />
     <string name="BX_INVALID_PARAMETER" value="Error: {}" />
     <string name="BX_CONFIG_DESCRIPTION" value="The path to the configuration settings file." />
     <string name="BX_HELP_DESCRIPTION" value="Get a description and instructions for this command." />
@@ -115,7 +115,7 @@
     <string name="BX_VERSION_MESSAGE" value="Version: {}" />
   </resource>
 
-  <!-- Bitcoin Explorer Commands -->
+  <!-- Groestlcoin Explorer Commands -->
 
   <!-- The 'command' element attributes typeX multipleX are currently unused and are intended to eventually provide type information for output bindings. -->
   <command symbol="address-decode" formerly="decode-addr" output="wrapper" category="WALLET" description="Convert a payment address to its component parts.">

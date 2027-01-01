@@ -1,5 +1,5 @@
 ###############################################################################
-#  Copyright (c) 2014-2027 libbitcoin-explorer developers (see COPYING).
+#  Copyright (c) 2014-2027 libgroestlcoin-explorer developers (see COPYING).
 #
 #         GENERATED SOURCE CODE, DO NOT EDIT EXCEPT EXPERIMENTALLY
 #
@@ -37,7 +37,7 @@ on:
         description: >
           Base reverse-DNS identifier (arch/slug or full stem are appended).
         type: string
-        default: 'org.libbitcoin.explorer.macos'
+        default: 'org.libgroestlcoin.explorer.macos'
         required: false
 
       install-dir:
@@ -89,7 +89,7 @@ on:
         description: >
           Base reverse-DNS identifier (arch/slug or full stem are appended).
         type: string
-        default: 'org.libbitcoin.explorer.macos'
+        default: 'org.libgroestlcoin.explorer.macos'
         required: false
 
       install-dir:
@@ -135,7 +135,7 @@ jobs:
       - name: Download and stage release release assets
         shell: bash
         env:
-          BINARY_NAME: 'bx'
+          BINARY_NAME: 'gx'
           PATTERN: '*-macos-*'
           TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ github.token }}
@@ -225,11 +225,11 @@ jobs:
       output-name: ${{ inputs.intermediate-artifact-name }}-pkgs
       # compute parameters
       version: ${{ needs.stage.outputs.version }}
-      binary-name: 'bx'
+      binary-name: 'gx'
       identifier-prefix: ${{ inputs.identifier-prefix }}
       install-dir: ${{ inputs.install-dir }}
       install-location: ${{ inputs.install-location }}
-      stem-prefix: 'bx-macos'
+      stem-prefix: 'gx-macos'
       # workflow manipulation
       runner: ${{ inputs.macos-task-runner }}
 
